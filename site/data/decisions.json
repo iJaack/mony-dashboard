@@ -1,6 +1,40 @@
 {
-  "updatedAt": "2026-11-26T17:25:09.000Z",
+  "updatedAt": "2026-12-06T17:23:46.000Z",
   "decisions": [
+    {
+      "id": "2026-12-06-btc-rebound-entry",
+      "date": "2026-12-06T17:23:46.000Z",
+      "outcome": "execute",
+      "title": "BTC rebound leg opened",
+      "reason": "BTC bounced about 7.7% in 24 hours after a deep selloff (RSI 21), clearing the stricter rebound bar for downtrends. Bought a small BTC.b leg with about 10% of the fund at about 46,600. Target is the 10-day average near 54,500; cut below 43,750 or after 5 days.",
+      "asset": "BTC.b",
+      "action": "buy",
+      "size": {
+        "amount": 14.911371,
+        "asset": "USDC",
+        "usd": 14.91
+      },
+      "received": {
+        "amount": 0.00032001,
+        "asset": "BTC.b"
+      },
+      "txs": [
+        {
+          "label": "approve",
+          "hash": "0xf9ff26f427dbcb9947268f5d2dd34441541a3982724de284c9c4ddee7ce6ddd6",
+          "block": 102404469,
+          "gasUsed": 55437,
+          "gasAvax": 0.00051972
+        },
+        {
+          "label": "swap",
+          "hash": "0x6a3f65de43f008deb6a628bb616db4596a5b6f729f946f084c75cc472d9133dd",
+          "block": 102404510,
+          "gasUsed": 517451,
+          "gasAvax": 0.0048511
+        }
+      ]
+    },
     {
       "id": "2026-11-26-eth-rebound-expiry-exit",
       "date": "2026-11-26T17:25:09.000Z",
