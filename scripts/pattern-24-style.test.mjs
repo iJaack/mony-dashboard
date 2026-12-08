@@ -69,6 +69,20 @@ test('US-06: the price uses both grid tracks on very narrow cards without splitt
   assert.match(css, /@container \(max-width: 240px\)\s*\{\s*\.sig dl:has\(\.mony-ref\) > :first-child\s*\{\s*grid-column:\s*1 \/ -1/);
 });
 
+test('US-04 US-06: governed desktop Holdings labels stay in the free grid track before the USD reading', () => {
+  const desktop = css.match(/@media \(min-width: 1280px\)\s*\{((?:[^{}]|\{[^{}]*\})*)\}/)?.[1];
+  assert.ok(desktop, 'the Holdings grid is enabled on desktop');
+  const label = desktop.match(/\.jk-figure-label:has\(> \.holdings-identity\)\s*\{([^}]+)\}/)?.[1];
+  assert.ok(label, 'only a label with the governed identity should lose its spanning grid area');
+  assert.match(label, /grid-column:\s*1\s*\/\s*2/);
+  assert.match(label, /min-width:\s*0/);
+  assert.match(label, /width:\s*auto/);
+  assert.match(desktop, /\.jk-figure-reading\s*\{\s*grid-area:\s*1\s*\/\s*2/);
+  assert.match(desktop, /\.jk-figure-history\s*\{\s*grid-area:\s*1\s*\/\s*3/);
+  assert.match(style('.holdings-name'), /min-inline-size:\s*0/);
+  assert.match(style('.holdings-identity .mony-xref'), /flex:\s*none/);
+});
+
 const paletteOf = (text, prefix) => [...text.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
   .filter(([, selector]) => prefix.test(selector))
   .flatMap(([, , body]) => [...body.matchAll(/--jk-([\w-]+):\s*(#[\da-f]{6})\b/gi)].map(([, name, value]) => [name, value]));

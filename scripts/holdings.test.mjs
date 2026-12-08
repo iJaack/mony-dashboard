@@ -429,7 +429,7 @@ test('contrast figure fixtures resolve to the actual vendor tokens and ink-band 
 test('US-01 US-02 US-04 US-05: Holdings pairs and links are present once through a real vendor refresh', () => {
   const h = harness();
   const satellite = treasury.positions.find(row => row.asset === 'Fondo A');
-  const staked = { ...satellite, asset: 'sAVAX', weight: 0.118 };
+  const staked = { ...satellite, asset: 'sAVAX', venue: 'Synthetic Extraordinarily Long Settlement Venue', valueUsd: 12400, weight: 0.118 };
   const outside = { ...satellite, asset: 'SYNTH-EXT', venue: 'Polymarket', inManagedNav: false };
   const rows = [satellite, staked, outside];
   const alloc = structuredClone(treasury.allocation);
@@ -437,11 +437,15 @@ test('US-01 US-02 US-04 US-05: Holdings pairs and links are present once through
   for (let i = 0; i < 2; i++) {
     h.render(rows, history, now, alloc);
     const [sat, sav, ext] = h.group.children;
+    assert.equal(find(sav, 'number').textContent, '$12,400.00');
+    assert.match(find(sav, 'label').querySelector('.holdings-name').textContent, /sAVAXSynthetic Extraordinarily Long Settlement Venue/);
+    assert.equal(find(sav, 'reading').parent, sav, 'the reading is a row sibling of the label');
     for (const [rendered, n, cap, status] of [[sat, 4, '10%', 'is-over'], [sav, 3, '15%', '']]) {
       const label = find(rendered, 'label');
       const links = label.descendants().filter(node => node.className === 'mony-xref');
       assert.equal(links.length, 1);
       assert.equal(links[0].tag, 'a');
+      assert.equal(links[0].parent.className, 'holdings-identity');
       assert.equal(links[0].attrs.href, `#r-03-${n}`);
       assert.equal(links[0].attrs['aria-label'], `Go to rule 03.${n}`);
       assert.equal(links[0].textContent, `→ 03.${n}`);
@@ -454,7 +458,10 @@ test('US-01 US-02 US-04 US-05: Holdings pairs and links are present once through
     assert.equal(find(ext, 'label').querySelector('.mony-xref'), null);
     assert.match(find(ext, 'label').textContent, /not in drawdown basis/);
   }
-  h.render([{ ...satellite, weight: null }, staked], history, now, alloc);
+  h.render([{ ...satellite, weight: null }, { ...staked, valueUsd: 123.45 }], history, now, alloc);
+  h.advance(200);
+  assert.equal(find(h.group.children[1], 'number').textContent, '$123.45');
+  assert.ok(find(h.group.children[1], 'label').querySelector('.mony-xref'));
   assert.equal(find(h.group.children[0], 'label').querySelector('.mony-xref'), null);
   assert.match(find(h.group.children[0], 'label').textContent, /Weight Unavailable/);
 });
