@@ -20,6 +20,8 @@ const plain = (value) => JSON.parse(JSON.stringify(value));
 function harness({ mediaReduced = false, classReduced = false, duration = '200ms', curve = 'cubic-bezier(0.2, 0, 0, 1)' } = {}) {
   let clock = 0, serial = 0;
   const frames = new Map(), timers = new Map(), observers = [], requestedTokens = [];
+  const events = new Map();
+  let fontsReady;
   function node(tag = 'span') {
     const n = {
       tag, children: [], style: {}, attrs: {}, dataset: {}, parent: null, hidden: false,
@@ -29,15 +31,22 @@ function harness({ mediaReduced = false, classReduced = false, duration = '200ms
       getAttribute(name) { return this.attrs[name] ?? null; },
       appendChild(child) { child.remove(); this.children.push(child); child.parent = this; return child; },
       append(...children) { children.forEach(child => this.appendChild(child)); },
+      replaceChildren(...children) { this.textContent = ''; this.append(...children); },
       remove() { if (this.parent) this.parent.children = this.parent.children.filter(child => child !== this); this.parent = null; },
       closest() { return null; },
       querySelector(selector) { return this.children.flatMap(child => [child, ...child.descendants()]).find(child => child.className?.split(' ').includes(selector.slice(1))) || null; },
+      querySelectorAll(selector) {
+        if (selector === ':scope > .holdings-detail') return this.children.filter(child => child.classList.contains('holdings-detail'));
+        return this.descendants().filter(child => selector === '.holdings-details.has-ref' && child.classList.contains('holdings-details') && child.classList.contains('has-ref'));
+      },
       descendants() { return this.children.flatMap(child => [child, ...child.descendants()]); },
       getBoundingClientRect() { return { width: 60, height: 12 }; },
     };
     n.classList = {
       contains(name) { return n.className?.split(' ').includes(name) || false; },
       add(name) { n.className = [n.className, name].filter(Boolean).join(' '); },
+      remove(name) { n.className = (n.className || '').split(' ').filter(part => part && part !== name).join(' '); },
+      toggle(name, force) { if (force) { if (!this.contains(name)) this.add(name); } else this.remove(name); },
     };
     return n;
   }
@@ -46,7 +55,8 @@ function harness({ mediaReduced = false, classReduced = false, duration = '200ms
   const media = { matches: mediaReduced, listeners: new Set(), addEventListener(name, fn) { this.listeners.add(fn); }, removeEventListener(name, fn) { this.listeners.delete(fn); } };
   const document = { documentElement: root, getElementById: id => id === 'holdings-figures' ? group : null, createElement: node, createElementNS: (ns, tag) => node(tag),
     createTextNode(value) { const text = node('#text'); text.textContent = value; return text; }, addEventListener() {} };
-  const window = {};
+  document.fonts = { ready: { then(fn) { fontsReady = fn; } } };
+  const window = { addEventListener(name, fn) { const callbacks = events.get(name) || []; callbacks.push(fn); events.set(name, callbacks); } };
   const context = {
     window, document, performance: { now: () => clock }, matchMedia: () => media,
     getComputedStyle: () => ({ fontSize: '17px', getPropertyValue(name) {
@@ -64,9 +74,11 @@ function harness({ mediaReduced = false, classReduced = false, duration = '200ms
     },
   };
   window.MutationObserver = context.MutationObserver;
-  runInNewContext(vendor + '\n' + adapter, context);
+  runInNewContext(vendor + '\n' + read('site/assets/refs.js') + '\n' + adapter, context);
   return {
-    ...window.MonyHoldings, init: window.JaackFigure.init, group, node, frames, timers, requestedTokens,
+    ...window.MonyHoldings, init: window.JaackFigure.init, group, node, frames, timers, requestedTokens, events,
+    resize() { events.get('resize')?.forEach(fn => fn()); },
+    readyFonts() { fontsReady?.(); },
     advance(time) {
       clock = time;
       const callbacks = [...frames.values()]; frames.clear(); callbacks.forEach(fn => fn(time));
@@ -79,6 +91,39 @@ function harness({ mediaReduced = false, classReduced = false, duration = '200ms
 }
 
 const find = (node, name) => node.querySelector('.jk-figure-' + name);
+
+test('US-06 Round 2: governed rows split independently and remeasure cleanly after resize and fonts', () => {
+  const h = harness();
+  const rows = ['Fondo A', 'Fondo B'].map(asset => treasury.positions.find(row => row.asset === asset));
+  h.render(rows, null, now, treasury.allocation);
+  const details = h.group.querySelectorAll('.holdings-details.has-ref');
+  assert.equal(details.length, 2);
+  let offsets = [18, 2], reads = 0;
+  details.forEach((detail, i) => detail.querySelectorAll(':scope > .holdings-detail').forEach((part, j) => {
+    part.getBoundingClientRect = () => {
+      assert.ok(details.every(d => !d.classList.contains('is-split')), 'all previous guesses are cleared before measuring');
+      reads++;
+      return { top: 100 + (j ? offsets[i] : 0) };
+    };
+  }));
+  const split = () => details.map(detail => detail.classList.contains('is-split'));
+  h.advance(0);
+  assert.equal(h.events.get('resize')?.length, 1);
+  const frameCount = h.frames.size;
+  h.resize(); h.resize();
+  assert.equal(h.frames.size, frameCount + 1);
+  h.advance(16);
+  assert.equal(reads, 4);
+  assert.deepEqual(split(), [true, false]);
+  offsets = [0, 3];
+  h.readyFonts();
+  h.advance(32);
+  assert.equal(reads, 8);
+  assert.deepEqual(split(), [false, true]);
+  h.render(rows, null, now, treasury.allocation);
+  assert.equal(h.events.get('resize').length, 1, 'a refresh does not add another resize listener');
+});
+
 const visibleText = (node) => node.hidden || node.style.visibility === 'hidden' || node.style.display === 'none' || node.className === 'jk-figure-alt'
   ? '' : (node.text || '') + node.children.map(visibleText).join(' ');
 
@@ -423,4 +468,44 @@ test('contrast figure fixtures resolve to the actual vendor tokens and ink-band 
   assert.match(tokens, /--jk-figure-mark:\s*var\(--jk-accent-text\)/);
   assert.match(tokens, /--jk-figure-line:\s*var\(--jk-ink-2\)/);
   assert.match(tokens, /--jk-figure-band:\s*color-mix\(in oklch, var\(--jk-ink\) 8%, transparent\)/);
+});
+
+test('US-01 US-02 US-04 US-05: Holdings pairs and links are present once through a real vendor refresh', () => {
+  const h = harness();
+  const satellite = treasury.positions.find(row => row.asset === 'Fondo A');
+  const staked = { ...satellite, asset: 'sAVAX', venue: 'Synthetic Extraordinarily Long Settlement Venue', valueUsd: 12400, weight: 0.118 };
+  const outside = { ...satellite, asset: 'SYNTH-EXT', venue: 'Polymarket', inManagedNav: false };
+  const rows = [satellite, staked, outside];
+  const alloc = structuredClone(treasury.allocation);
+  alloc.sAVAX.weight = staked.weight;
+  for (let i = 0; i < 2; i++) {
+    h.render(rows, history, now, alloc);
+    const [sat, sav, ext] = h.group.children;
+    assert.equal(find(sav, 'number').textContent, '$12,400.00');
+    assert.match(find(sav, 'label').querySelector('.holdings-name').textContent, /sAVAXSynthetic Extraordinarily Long Settlement Venue/);
+    assert.equal(find(sav, 'reading').parent, sav, 'the reading is a row sibling of the label');
+    for (const [rendered, n, cap, status] of [[sat, 4, '10%', 'is-over'], [sav, 3, '15%', '']]) {
+      const label = find(rendered, 'label');
+      const links = label.descendants().filter(node => node.className === 'mony-xref');
+      assert.equal(links.length, 1);
+      assert.equal(links[0].tag, 'a');
+      assert.equal(links[0].parent.className, 'holdings-identity');
+      assert.equal(links[0].attrs.href, `#r-03-${n}`);
+      assert.equal(links[0].attrs['aria-label'], `Go to rule 03.${n}`);
+      assert.equal(links[0].textContent, `→ 03.${n}`);
+      assert.equal(label.descendants().filter(node => node.className?.includes('holdings-details')).length, 1);
+      const weight = label.querySelector('.holdings-details').children.at(-1);
+      assert.equal((weight.innerHTML.match(/class="mony-ref"/g) || []).length, 1);
+      assert.ok(weight.innerHTML.includes(`(cap ${cap})`));
+      assert.equal(weight.innerHTML.includes('is-over'), Boolean(status));
+    }
+    assert.equal(find(ext, 'label').querySelector('.mony-xref'), null);
+    assert.match(find(ext, 'label').textContent, /not in drawdown basis/);
+  }
+  h.render([{ ...satellite, weight: null }, { ...staked, valueUsd: 123.45 }], history, now, alloc);
+  h.advance(200);
+  assert.equal(find(h.group.children[1], 'number').textContent, '$123.45');
+  assert.ok(find(h.group.children[1], 'label').querySelector('.mony-xref'));
+  assert.equal(find(h.group.children[0], 'label').querySelector('.mony-xref'), null);
+  assert.match(find(h.group.children[0], 'label').textContent, /Weight Unavailable/);
 });

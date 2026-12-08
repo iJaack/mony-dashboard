@@ -1,0 +1,238 @@
+{
+  "generatedAt": "2026-11-16T12:00:00.000Z",
+  "updatedAt": "2026-11-16T12:00:00.000Z",
+  "wallet": "0x0000000000000000000000000000000000000001",
+  "currency": "USD",
+  "estimated": false,
+  "note": "Synthetic fixture — not real data · Pattern 24 over",
+  "nav": 52160,
+  "managedNav": 51160,
+  "venues": {
+    "avalanche": {
+      "valueUsd": 41160,
+      "updatedAt": "2026-11-16T12:00:00.000Z"
+    },
+    "hyperliquid": {
+      "valueUsd": 10000,
+      "updatedAt": "2026-11-16T12:00:00.000Z",
+      "accountValue": 0,
+      "withdrawable": 0,
+      "spotBalances": [
+        {
+          "asset": "SYNTH",
+          "balance": 1000
+        }
+      ],
+      "assetPositions": [
+        {
+          "asset": "SYNTH",
+          "balance": 1,
+          "entryPrice": 100,
+          "positionValue": 100,
+          "unrealizedPnl": 0,
+          "marginUsed": 10
+        }
+      ]
+    },
+    "polymarket": {
+      "label": "Polymarket",
+      "chain": "Polygon",
+      "valueUsd": 1000,
+      "updatedAt": "2026-11-16T12:00:00.000Z",
+      "positionsValue": 1000,
+      "cash": 0,
+      "openPositions": 1,
+      "redeemablePositions": 0,
+      "redeemableValue": 0,
+      "positions": []
+    }
+  },
+  "avalancheBalances": [
+    {
+      "asset": "SYNTH",
+      "balance": 2876,
+      "decimals": 18
+    },
+    {
+      "asset": "sAVAX",
+      "balance": 1240,
+      "decimals": 18
+    }
+  ],
+  "positions": [
+    {
+      "asset": "Fondo A",
+      "venue": "Avalanche",
+      "balance": 1248,
+      "priceUsd": 10,
+      "valueUsd": 12480,
+      "weight": 0.2392638036809816,
+      "targetBand": [
+        12000,
+        13000
+      ]
+    },
+    {
+      "asset": "Fondo B",
+      "venue": "Avalanche",
+      "balance": 423,
+      "priceUsd": 10,
+      "valueUsd": 4230,
+      "weight": 0.08109662576687117
+    },
+    {
+      "asset": "Fondo C",
+      "venue": "Avalanche",
+      "balance": 875,
+      "priceUsd": 10,
+      "valueUsd": 8750,
+      "weight": 0.16775306748466257,
+      "targetBand": [
+        8500,
+        9000
+      ]
+    },
+    {
+      "asset": "Fondo D",
+      "venue": "Avalanche",
+      "balance": 330,
+      "priceUsd": 10,
+      "valueUsd": 3300,
+      "weight": 0.06326687116564417
+    },
+    {
+      "asset": "Fondo E",
+      "venue": "Hyperliquid spot",
+      "balance": 600,
+      "priceUsd": 10,
+      "valueUsd": 6000,
+      "weight": 0.11503067484662577
+    },
+    {
+      "asset": "Fondo F",
+      "venue": "Hyperliquid spot",
+      "balance": 250,
+      "priceUsd": 10,
+      "valueUsd": 2500,
+      "weight": 0.04792944785276074
+    },
+    {
+      "asset": "Fondo G",
+      "venue": "Hyperliquid spot",
+      "balance": 150,
+      "priceUsd": 10,
+      "valueUsd": 1500,
+      "weight": 0.028757668711656442
+    },
+    {
+      "asset": "Fondo H",
+      "venue": "Polymarket",
+      "balance": 100,
+      "priceUsd": 10,
+      "valueUsd": 1000,
+      "weight": 0.019171779141104295,
+      "inManagedNav": false
+    },
+    {
+      "asset": "sAVAX",
+      "venue": "Avalanche",
+      "balance": 1240,
+      "priceUsd": 10,
+      "valueUsd": 12400,
+      "weight": 0.23773006134969324
+    }
+  ],
+  "allocation": {
+    "sAVAX": {
+      "weight": 0.23773006134969324,
+      "cap": 0.15,
+      "overCap": true,
+      "excessUsd": 4576,
+      "trimAmount": 457.6,
+      "trimmedAmount": 0
+    },
+    "satellites": {
+      "weight": 0.7430981595092024,
+      "capEach": 0.1,
+      "capCombined": 0.4,
+      "overCap": true,
+      "assets": [
+        {
+          "asset": "Fondo A",
+          "valueUsd": 12480,
+          "weight": 0.2392638036809816,
+          "overCap": true
+        },
+        {
+          "asset": "Fondo B",
+          "valueUsd": 4230,
+          "weight": 0.08109662576687117,
+          "overCap": false
+        },
+        {
+          "asset": "Fondo C",
+          "valueUsd": 8750,
+          "weight": 0.16775306748466257,
+          "overCap": true
+        },
+        {
+          "asset": "Fondo D",
+          "valueUsd": 3300,
+          "weight": 0.06326687116564417,
+          "overCap": false
+        },
+        {
+          "asset": "Fondo E",
+          "valueUsd": 6000,
+          "weight": 0.11503067484662577,
+          "overCap": true
+        },
+        {
+          "asset": "Fondo F",
+          "valueUsd": 2500,
+          "weight": 0.04792944785276074,
+          "overCap": false
+        },
+        {
+          "asset": "Fondo G",
+          "valueUsd": 1500,
+          "weight": 0.028757668711656442,
+          "overCap": false
+        }
+      ]
+    },
+    "basis": {
+      "kind": "full",
+      "valueUsd": 52160
+    },
+    "tiers": {
+      "t1Usd": 1564.8,
+      "t2Usd": 5216,
+      "note": "Percent limits on full NAV; the EUR ceilings of 1k and 5k do not bind at this size. Per-transaction caps still apply."
+    },
+    "external": {
+      "weight": 0.019171779141104295,
+      "venues": [
+        {
+          "venue": "Polymarket",
+          "valueUsd": 1000,
+          "weight": 0.019171779141104295
+        }
+      ]
+    }
+  },
+  "drawdown": {
+    "sevenDay": -0.124,
+    "fromPeak": -0.28,
+    "peakNav": 71055.55555555556,
+    "pauseThreshold": -0.1,
+    "escalateThreshold": -0.25,
+    "basis": "managed",
+    "managedNav": 51160
+  },
+  "execution": {
+    "status": "paused",
+    "escalated": true
+  },
+  "gasAvax": 0
+}

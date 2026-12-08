@@ -3,6 +3,7 @@
 
 Requires jsonschema. Run from any directory: python3 tests/forma-v2/validate-data.py
 """
+import argparse
 import copy
 import json
 from pathlib import Path
@@ -12,6 +13,9 @@ import subprocess
 from jsonschema import Draft202012Validator, FormatChecker
 
 ROOT = Path(__file__).resolve().parents[2]
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--synthetic-only', action='store_true', help='Do not read public snapshots')
+args = parser.parse_args()
 
 
 def schema_from(text):
@@ -21,9 +25,7 @@ def schema_from(text):
 schema = schema_from((ROOT / 'SCHEMA.md').read_text())
 baseline = schema_from(subprocess.check_output(
     ['git', 'show', 'origin/main:SCHEMA.md'], cwd=ROOT, text=True))
-existing = copy.deepcopy(schema)
-del existing['$defs']['positions-history']
-assert existing == baseline, 'The only public contract addition must be positions-history'
+assert schema == baseline, 'The public schema must remain unchanged from origin/main'
 Draft202012Validator.check_schema(schema)
 
 # This overlay is confined to tests. Public schemas keep their original names
@@ -37,7 +39,12 @@ synthetic['$defs']['position']['properties']['targetBand'] = {
 Draft202012Validator.check_schema(synthetic)
 
 total = 0
-for folder, contract in [('site/data', schema), ('tests/fixtures/synthetic', synthetic)]:
+fixtures = ROOT / 'tests/fixtures/synthetic'
+directories = [fixtures, *sorted(folder for folder in (fixtures / 'variants').glob('*') if folder.is_dir())]
+targets = [(str(folder.relative_to(ROOT)), synthetic) for folder in directories]
+if not args.synthetic_only:
+    targets.insert(0, ('site/data', schema))
+for folder, contract in targets:
     files = sorted((ROOT / folder).glob('*.json'))
     for file in files:
         definition = {**contract, '$ref': '#/$defs/' + file.stem}
@@ -53,4 +60,5 @@ for folder, contract in [('site/data', schema), ('tests/fixtures/synthetic', syn
                     assert row['targetBand'][0] <= row['targetBand'][1]
         total += 1
         print(f'PASS {folder}/{file.name}')
-print(f'{total} JSON files valid; existing contracts unchanged; live positions carry no targetBand')
+scope = 'synthetic-only' if args.synthetic_only else 'live positions carry no targetBand'
+print(f'{total} JSON files valid; existing contracts unchanged; {scope}')

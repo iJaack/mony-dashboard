@@ -22,6 +22,22 @@ JSON. Alternatively, serve `site/` and intercept each `**/data/*.json` request i
 the capture browser, fulfilling it from the matching synthetic file. Do not mix
 synthetic position history with production treasury data.
 
+Pattern 24 capture variants are **synthetic overlays**; all other data requests
+fall back only to the base synthetic set, never to `site/data`:
+
+- `python3 tests/fixtures/synthetic/serve.py --variant p24-within`: a synthetic
+  sAVAX holding at 11.8% with both drawdown readings within their thresholds.
+- `python3 tests/fixtures/synthetic/serve.py --variant p24-over`: sAVAX and both
+  drawdown readings beyond their limits, over-cap satellites, and Signals with
+  an above-level quote, a passing quote, a row with no model, and a missing quote.
+
+Use the local page at `http://127.0.0.1:8080/#rules`, `#holdings`, or `#signals`.
+Omitting `--variant` still serves the base set. Regenerate just the Pattern 24
+overlays with `node tests/fixtures/synthetic/generate.mjs --p24` in the approved
+Testlab exec lane (`testlab run mony-p24 generate-fixtures` in the task clone).
+Variant-specific NAV history includes the synthetic sAVAX position; position
+history for the original rows is unchanged, and sAVAX starts with no readings.
+
 Reference capture sizes: 466×678, 669×951, 2560×1440, 3440×1440. Check Light and
 Dark (Ombra), normal motion, media reduced motion and `html.jk-rm`. The list's
 columns are 1/1/2/4/4 at <600 / 600–1279 / 1280–2559 / ≥2560 respectively;
@@ -38,3 +54,5 @@ or delta. The runner checks normal and both reduced-motion modes, blocks externa
 requests, and routes every data JSON to these fixtures on both server and browser.
 `python3 tests/forma-v2/validate-data.py` validates all local JSON; synthetic names
 and target bands use a test-only schema overlay, leaving the live contract intact.
+Pass `--synthetic-only` to include the base set and overlays without reading any
+public snapshots.

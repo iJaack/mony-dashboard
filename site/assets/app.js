@@ -128,7 +128,40 @@
     window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', settle);
     new MutationObserver(settle).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
   }
-  function setFigure(id, text) {
+  // Keep the numeric label itself in the existing animation state. The bracket
+  // and spoken target are updated once per render, not once per animation frame.
+  function setFigureReference(node, state, text, reference) {
+    if (!reference) {
+      if (state.reference) {
+        state.label.className = '';
+        node.replaceChildren(state.label);
+        state.reference = null;
+      }
+      return;
+    }
+    if (!state.reference) {
+      const wrapper = document.createElement('span');
+      wrapper.className = 'mony-ref';
+      const visual = document.createElement('span');
+      visual.className = 'mony-ref-visual';
+      visual.setAttribute('aria-hidden', 'true');
+      state.label.className = 'mony-ref-value';
+      const paren = document.createElement('span');
+      paren.className = 'mony-ref-paren';
+      const spoken = document.createElement('span');
+      spoken.className = 'visually-hidden';
+      visual.append(state.label, document.createTextNode('\u202f'), document.createElement('wbr'), paren);
+      wrapper.append(visual, spoken);
+      node.replaceChildren(wrapper);
+      state.reference = { paren, spoken };
+    }
+    const { bracket, reading } = window.MonyRef.parts(text, reference);
+    state.label.classList.toggle('is-over', reference.over);
+    state.label.style.minWidth = '';
+    state.reference.paren.textContent = bracket;
+    state.reference.spoken.textContent = reading;
+  }
+  function setFigure(id, text, reference = null) {
     const node = el(id);
     if (!node) return;
     text = String(text);
@@ -143,9 +176,10 @@
       figureStates.set(node, state);
       node.replaceChildren(...(mark ? [mark, label] : [label]));
     }
+    if (reference || state.reference) setFigureReference(node, state, text, reference);
     const write = (value) => {
       state.label.textContent = value;
-      state.label.classList.toggle('jk-na', value === 'Unavailable');
+      state.label.classList.toggle('jk-na', value === 'Unavailable' || (id === 'savax-value' && value === '—'));
       if (state.mark) {
         const number = figureNumber(value);
         state.mark.className = `jk-mark ${number?.value < 0 ? 'neg' : 'pos'}`;
@@ -166,7 +200,7 @@
     const opacity = state.frame !== null && state.fading ? Number(state.label.style.opacity) : 0;
     cancel();
     state.width = Math.max(state.width, previous.length, text.length);
-    state.label.style.minWidth = `${state.width}ch`;
+    if (!state.reference) state.label.style.minWidth = `${state.width}ch`;
     node.style.minWidth = `${state.width}ch`;
     state.target = text;
     const initial = !state.real;
@@ -304,7 +338,7 @@
       setFigure('day-delta', 'Unavailable');
       el('day-cmp').textContent = history && history.length ? 'No reading from a day earlier yet.' : 'History has not loaded.';
     }
-    const concentration = data.allocation.sAVAX;
+    const concentration = data.allocation.sAVAX ?? {};
     if (concentration.overCap) {
       el('treasury-lede').textContent = 'A considered view of capital. sAVAX is above its 15% cap. Weights use total holdings; drawdown uses managed NAV.';
     }
@@ -328,19 +362,19 @@
     const priority = ['sAVAX', 'USDC', 'WAVAX', 'AVAX', 'USDt', 'BTC.b', 'WETH.e'];
     const positions = [...data.positions].sort((a, b) => (priority.indexOf(a.asset) < 0 ? 99 : priority.indexOf(a.asset)) - (priority.indexOf(b.asset) < 0 ? 99 : priority.indexOf(b.asset)) || b.valueUsd - a.valueUsd);
     const open = venues.hyperliquid.assetPositions;
-    window.MonyHoldings.render(positions, positionsHistory, Date.parse(data.generatedAt || data.updatedAt));
+    window.MonyHoldings.render(positions, positionsHistory, Date.parse(data.generatedAt || data.updatedAt), data.allocation);
     el('holdings-open').innerHTML = open.length ? `<div class="jk-group"><h3 class="jk-lab">Open positions</h3><ul class="jk-rows rows-venues wrap">${open.map((row) => `<li><span>${escape(row.asset)}<small class="sub">${amount(row.balance)} · unrealized P&amp;L ${money(row.unrealizedPnl)} · included in margin equity</small></span><span class="r">${money(row.positionValue)}</span></li>`).join('')}</ul></div>` : '';
     el('holdings-note').textContent = data.note || '';
     updated('holdings-updated', data.updatedAt);
 
-    setFigure('savax-value', percent(concentration.weight));
+    setFigure('savax-value', percent(concentration.weight), window.MonyRef.concentration(concentration));
     const trim = finite(concentration.trimmedAmount) ? `trimmed <b>${amount(concentration.trimmedAmount)} sAVAX</b>` : 'trim progress unavailable';
     el('savax-cmp').innerHTML = concentration.overCap
       ? `over the <b>15%</b> cap by ${money(concentration.excessUsd)} · about ${amount(concentration.trimAmount)} sAVAX would reach the cap at current marks · ${trim}`
       : `within the <b>15%</b> cap · ${trim}`;
     el('savax-gauge').innerHTML = gauge({
       label: `sAVAX weight ${percent(concentration.weight)}, cap 15 percent`,
-      width: Math.min(100, Math.max(0, concentration.weight * 100)),
+      width: finite(concentration.weight) ? Math.min(100, Math.max(0, concentration.weight * 100)) : 0,
       tick: 15,
       past: concentration.overCap,
       scale: ['0%', '15% cap', '100%'],
@@ -550,13 +584,21 @@
     const sevenDay = finite(risk.sevenDay) ? risk.sevenDay : null;
     const fromPeak = finite(risk.fromPeak) ? risk.fromPeak : null;
     const basis = managed ? `<p class="jk-note risk-basis">Drawdown uses managed NAV ${money(risk.managedNav)}: the full treasury excluding open prediction-market positions (prediction-market cash stays in). Managed peak ${money(risk.peakNav)}; tracking started 18 Oct 2026.</p>` : '';
-    const row = (label, value, max, threshold, thresholdText, end, past) => {
+    const row = (label, value, max, word, threshold, fallback, end) => {
+      const ref = window.MonyRef.drawdown(word, value, threshold);
+      const line = finite(threshold) ? threshold : fallback;
+      const thresholdText = `${window.MonyRef.limitPercent(line)} ${word} line`;
+      const past = finite(value) && value <= line;
       const reading = finite(value) ? percent(value) : 'insufficient history';
       const state = !finite(value) ? 'No reading yet' : past ? `Past the ${thresholdText}` : `Within the ${thresholdText}`;
       const width = finite(value) ? Math.min(100, Math.max(0, -value * 100 / max * 100)) : 0;
-      return `<div class="gauge"><div class="spread"><span>${label}</span><strong>${finite(value) ? percent(value) : na()}</strong></div><svg viewBox="0 0 100 14" preserveAspectRatio="none" role="img" aria-label="${escape(label)}: ${escape(reading)}; ${escape(state)}"><rect x="0" y="4" width="100" height="6" rx="3" fill="var(--jk-hair)"></rect><rect x="0" y="3" width="${width.toFixed(2)}" height="8" rx="4" fill="${past ? 'none' : 'var(--jk-accent)'}" stroke="${past ? 'var(--jk-fail)' : 'none'}" stroke-dasharray="${past ? '3 2' : ''}" vector-effect="non-scaling-stroke"></rect><line x1="${(Math.abs(threshold) / max * 100).toFixed(2)}" x2="${(Math.abs(threshold) / max * 100).toFixed(2)}" y1="0" y2="14" stroke="var(--jk-ink)" stroke-width="1.25" vector-effect="non-scaling-stroke"></line></svg><div class="gauge-scale"><span>0%</span><span>${escape(thresholdText)}</span><span>${escape(end)}</span></div><p class="jk-note">${escape(state)}</p></div>`;
+      const tick = (Math.abs(line) * 100 / max * 100).toFixed(2);
+      const comparison = finite(value) ? window.MonyRef.markup(reading, ref) : na();
+      return `<div class="gauge"><div class="spread"><span>${label}</span><strong>${comparison}</strong></div><svg viewBox="0 0 100 14" preserveAspectRatio="none" role="img" aria-label="${escape(label)}: ${escape(reading)}; ${escape(state)}"><rect x="0" y="4" width="100" height="6" rx="3" fill="var(--jk-hair)"></rect><rect x="0" y="3" width="${width.toFixed(2)}" height="8" rx="4" fill="${past ? 'none' : 'var(--jk-accent)'}" stroke="${past ? 'var(--jk-fail)' : 'none'}" stroke-dasharray="${past ? '3 2' : ''}" vector-effect="non-scaling-stroke"></rect><line x1="${tick}" x2="${tick}" y1="0" y2="14" stroke="var(--jk-ink)" stroke-width="1.25" vector-effect="non-scaling-stroke"></line></svg><div class="gauge-scale"><span>0%</span><span>${escape(thresholdText)}</span><span>${escape(end)}</span></div><p class="jk-note">${escape(state)}</p></div>`;
     };
-    el('risk-content').innerHTML = basis + row('7-day drawdown', sevenDay, 25, -10, '−10% pause line', '−25%', finite(sevenDay) && sevenDay <= -0.10) + row('From peak', fromPeak, 30, -25, '−25% escalate line', '−30%', finite(fromPeak) && fromPeak <= -0.25);
+    el('risk-content').innerHTML = basis
+      + row('7-day drawdown', sevenDay, 25, 'pause', risk.pauseThreshold, -0.10, '−25%')
+      + row('From peak', fromPeak, 30, 'escalate', risk.escalateThreshold, -0.25, '−30%');
     updated('risk-updated', history?.at(-1)?.t ?? treasury.updatedAt);
   }
 
@@ -577,7 +619,10 @@
         : `<span class="outcome neutral" title="${escape(row.note)}">Not modeled</span>`;
     el('signals-content').innerHTML = rows.map((row) => {
       const quote = priceData?.prices?.[row.token];
-      return `<article class="sig"><header><span class="name">${escape(row.token)}</span>${gate(row)}</header><dl><div><dt>Price</dt><dd>${money(quote?.priceUsd)}${quote ? `<small class="sub">${stamp(quote.updatedAt)}</small>` : ''}</dd></div><div><dt>Modeled</dt><dd>${row.modeledValue === null ? '—' : money(row.modeledValue)}</dd></div><div><dt>Buy level</dt><dd>${row.buyLevel === null ? '—' : money(row.buyLevel)}</dd></div><div><dt>Margin of safety</dt><dd class="${row.marginOfSafety > 0 ? 'pos' : ''}">${percent(row.marginOfSafety)}</dd></div></dl></article>`;
+      const ref = window.MonyRef.signal(quote?.priceUsd, row);
+      const price = finite(quote?.priceUsd) ? window.MonyRef.markup(money(quote.priceUsd), ref) : na();
+      const quoteStamp = quote ? `${ref ? '<span class="visually-hidden">, </span>' : ''}<small class="sub">${stamp(quote.updatedAt)}</small>` : '';
+      return `<article class="sig"><header><span class="name">${escape(row.token)}</span>${window.MonyRef.link(ref)}${gate(row)}</header><dl><div><dt>Price</dt><dd>${price}${quoteStamp}</dd></div><div><dt>Modeled</dt><dd>${row.modeledValue === null ? '—' : money(row.modeledValue)}</dd></div><div><dt>Buy level</dt><dd>${row.buyLevel === null ? '—' : money(row.buyLevel)}</dd></div><div><dt>Margin of safety</dt><dd class="${row.marginOfSafety > 0 ? 'pos' : ''}">${percent(row.marginOfSafety)}</dd></div></dl></article>`;
     }).join('');
     updated('signals-updated', data.updatedAt);
     el('signals-updated').insertAdjacentHTML('beforeend', `<br>Quotes: ${priceData ? time(priceData.updatedAt) : 'unavailable'}. Each price shows its own timestamp.`);

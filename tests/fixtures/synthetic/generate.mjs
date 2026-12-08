@@ -1,6 +1,6 @@
 // All values in this directory are synthetic. Never read production data here.
-import { writeFile } from 'node:fs/promises';
-import { allocation, positionKey } from '../../../scripts/update-public-data.mjs';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { allocation, drawdown, positionKey } from '../../../scripts/update-public-data.mjs';
 const note = 'Synthetic fixture — not real data';
 const at = '2026-11-16T12:00:00.000Z';
 const DAY = 86_400_000;
@@ -52,4 +52,57 @@ const files = {
   audits: { updatedAt: at, rows: [{ token: 'SYNTH', isSafe: null, createdAt: at, assessment: note }] },
   forecasts: { asOf: at.slice(0, 10), source: note, rows: [{ title: 'Synthetic outcome', band: [0.4, 0.6], confidence: 'Medium', horizon: '2026-12-01', staleAfter: '2026-11-25', lastReviewed: '2026-11-16', market: 'Synthetic market' }] },
 };
-for (const [name, value] of Object.entries(files)) await writeFile(new URL(`${name}.json`, import.meta.url), JSON.stringify(value, null, 2) + '\n');
+
+function pattern24(over) {
+  const valueUsd = over ? 12400 : 5320;
+  const variantNav = nav + valueUsd;
+  const managedNav = treasury.managedNav + valueUsd;
+  const staked = { asset: 'sAVAX', venue: 'Avalanche', balance: valueUsd / 10, priceUsd: 10, valueUsd, weight: valueUsd / variantNav };
+  const variantPositions = [...positions.map(row => ({ ...row, weight: row.valueUsd / variantNav })), staked];
+  const peak = managedNav / (over ? 0.72 : 0.98);
+  const sevenDayPeak = managedNav / (over ? 0.876 : 0.99);
+  const path = series([[0, managedNav * 0.98], [14, peak], [22, sevenDayPeak], [29, managedNav]]);
+  const history = path.map((managed, i) => ({ t: date(i), nav: managed + 1000, managed }));
+  const limits = drawdown(history, managedNav, Date.parse(at), null, 'managed');
+  const variant = {
+    treasury: {
+      ...treasury, nav: variantNav, managedNav, positions: variantPositions,
+      note: `${note} · Pattern 24 ${over ? 'over' : 'within'}`,
+      venues: { ...treasury.venues, avalanche: { ...treasury.venues.avalanche, valueUsd: treasury.venues.avalanche.valueUsd + valueUsd } },
+      avalancheBalances: [...treasury.avalancheBalances, { asset: staked.asset, balance: staked.balance, decimals: 18 }],
+      allocation: allocation(variantPositions, variantNav),
+      drawdown: { ...treasury.drawdown, ...limits, managedNav },
+      execution: over ? { status: 'paused', escalated: true } : treasury.execution,
+    },
+    'nav-history': history,
+  };
+  if (over) {
+    const rows = [
+      { token: 'SYNTH-B', priceUsd: 8, priceAt: at, modeledValue: 12, buyLevel: 9, marginOfSafety: 0.33, gatePass: true, note },
+      { token: 'SYNTH-C', priceUsd: 7, priceAt: at, modeledValue: null, buyLevel: null, marginOfSafety: null, gatePass: null, note },
+      { token: 'SYNTH-D', priceUsd: null, priceAt: null, modeledValue: 12, buyLevel: 9, marginOfSafety: null, gatePass: false, note },
+    ];
+    variant.valuation = { ...files.valuation, rows: [...files.valuation.rows, ...rows] };
+    variant.prices = { ...files.prices, prices: {
+      ...files.prices.prices,
+      ...Object.fromEntries(rows.filter(row => row.priceUsd !== null).map(row => [row.token, { ...files.prices.prices.SYNTH, priceUsd: row.priceUsd }])),
+    } };
+  }
+  return variant;
+}
+
+async function writeFixtures(folder, snapshots) {
+  for (const [name, value] of Object.entries(snapshots)) await writeFile(new URL(`${name}.json`, folder), JSON.stringify(value, null, 2) + '\n');
+}
+
+if (process.argv[2] === '--p24') {
+  for (const [name, over] of [['p24-within', false], ['p24-over', true]]) {
+    const folder = new URL(`variants/${name}/`, import.meta.url);
+    await mkdir(folder, { recursive: true });
+    await writeFixtures(folder, pattern24(over));
+  }
+} else if (process.argv.length === 2) {
+  await writeFixtures(new URL('./', import.meta.url), files);
+} else {
+  throw new Error('Expected no arguments or --p24');
+}

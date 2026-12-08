@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="./assets/app.css">
   <script src="./vendor/jaack/jaack.js" defer></script>
   <script src="./assets/menu.js" defer></script>
+  <script src="./assets/refs.js" defer></script>
   <script src="./assets/holdings.js" defer></script>
   <script src="./assets/app.js" defer></script>
 </head>
@@ -157,11 +158,11 @@
         <div class="jk-group jk-fx">
           <h3 class="jk-lab">Treasury rules</h3>
           <ul class="jk-rows rows-rules wrap">
-            <li><span class="m">T1</span><span>of total holdings</span><span class="r">min(€1k, 3%)</span></li>
-            <li><span class="m">T2</span><span>of total holdings</span><span class="r">min(€5k, 10%)</span></li>
-            <li><span class="m">sAVAX</span><span>maximum of total holdings</span><span class="r">15%</span></li>
-            <li><span class="m">Satellites</span><span>each / combined maximum</span><span class="r">10% / 40%</span></li>
-            <li><span class="m">Buy</span><span>valuation gate and isSafe verdict</span><span class="r">Value + safety</span></li>
+            <li id="r-03-1" tabindex="-1"><span class="mony-rule-address"><span class="visually-hidden">Rule </span>03.1</span><span class="m">T1</span><span>of total holdings</span><span class="r">min(€1k, 3%)</span></li>
+            <li id="r-03-2" tabindex="-1"><span class="mony-rule-address"><span class="visually-hidden">Rule </span>03.2</span><span class="m">T2</span><span>of total holdings</span><span class="r">min(€5k, 10%)</span></li>
+            <li id="r-03-3" tabindex="-1"><span class="mony-rule-address"><span class="visually-hidden">Rule </span>03.3</span><span class="m">sAVAX</span><span>maximum of total holdings</span><span class="r">15%</span></li>
+            <li id="r-03-4" tabindex="-1"><span class="mony-rule-address"><span class="visually-hidden">Rule </span>03.4</span><span class="m">Satellites</span><span>each / combined maximum</span><span class="r">10% / 40%</span></li>
+            <li id="r-03-5" tabindex="-1"><span class="mony-rule-address"><span class="visually-hidden">Rule </span>03.5</span><span class="m">Buy</span><span>valuation gate and isSafe verdict</span><span class="r">Value + safety</span></li>
           </ul>
           <div id="allocation-content"></div>
           <p class="jk-note" id="trim-content"></p>
