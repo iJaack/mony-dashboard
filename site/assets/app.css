@@ -413,6 +413,11 @@ html[data-theme="dark"] .nav-area { opacity: .16; }
 }
 #savax-value .mony-ref-paren { font-size: var(--jk-fs-body); }
 #risk-content .spread strong { min-width: 0; text-align: right; }
+#risk-content .mony-ref { display: inline-flex; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; }
+#risk-content .mony-ref-visual { display: contents; }
+@container (min-width: 260px) {
+  #risk-content .spread { display: inline-grid; grid-template-columns: auto auto; width: 100%; justify-content: space-between; }
+}
 .holdings-details .mony-ref-value { color: var(--jk-ink); }
 .holdings-details .mony-ref-paren { font-size: var(--jk-fs-xs); }
 .mony-ref-value.is-over { color: var(--jk-fail); }
@@ -439,9 +444,11 @@ html[data-theme="dark"] .nav-area { opacity: .16; }
 .sig header .mony-xref { margin-inline-start: auto; }
 .sig header:has(.mony-xref) .name { min-inline-size: 0; overflow-wrap: anywhere; }
 @media (min-width: 600px) {
-  .holdings-details.has-ref .holdings-detail { display: block; white-space: normal; }
-  .holdings-details.has-ref .holdings-separator { display: none; }
-  .holdings-details .mony-ref-value { min-inline-size: 6ch; text-align: end; }
+  .holdings-details.has-ref { display: flex; flex-wrap: wrap; align-items: baseline; }
+  .holdings-details.has-ref .holdings-detail { white-space: nowrap; }
+  .holdings-details.has-ref.is-split .holdings-detail { flex-basis: 100%; }
+  .holdings-details.has-ref.is-split .holdings-separator { display: none; }
+  .holdings-details.has-ref.is-split .mony-ref-value { min-inline-size: 6ch; text-align: end; }
 }
 @container (max-width: 360px) {
   .sig .mony-ref-paren { display: block; }
@@ -471,7 +478,6 @@ html[data-theme="dark"] .nav-area { opacity: .16; }
     align-items: start;
   }
   #risk-content > .risk-basis { grid-column: 1 / -1; }
-  #risk-content .mony-ref-paren { display: block; }
 }
 .feed p, .tx p { max-width: 68ch; }
 

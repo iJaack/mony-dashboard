@@ -83,6 +83,30 @@ test('US-04 US-06: governed desktop Holdings labels stay in the free grid track 
   assert.match(style('.holdings-identity .mony-xref'), /flex:\s*none/);
 });
 
+test('US-06 Round 2: Drawdown aligns to the first baseline and wraps the bracket at the right', () => {
+  assert.doesNotMatch(style('#risk-content .mony-ref-paren'), /display:\s*block/);
+  const pair = style('#risk-content .mony-ref');
+  assert.match(pair, /display:\s*inline-flex/);
+  assert.match(pair, /flex-wrap:\s*wrap/);
+  assert.match(pair, /justify-content:\s*flex-end/);
+  assert.match(pair, /align-items:\s*baseline/);
+  assert.match(style('#risk-content .mony-ref-visual'), /display:\s*contents/);
+  assert.match(css, /@container \(min-width: 260px\)\s*\{\s*#risk-content \.spread\s*\{[^}]*display:\s*inline-grid[^}]*grid-template-columns:\s*auto auto[^}]*width:\s*100%[^}]*justify-content:\s*space-between/);
+});
+
+test('US-06 Round 2: Holdings details reserve a separate line and weight width only on split rows', () => {
+  const wide = css.match(/@media \(min-width: 600px\)\s*\{((?:[^{}]|\{[^{}]*\})*)\}/)?.[1];
+  assert.ok(wide);
+  assert.doesNotMatch(wide, /\.holdings-details(?:\.has-ref)? \.holdings-detail\s*\{[^}]*display:\s*block/);
+  assert.doesNotMatch(style('.holdings-details .mony-ref-value'), /min-inline-size/);
+  assert.doesNotMatch(style('.holdings-details.has-ref .holdings-separator'), /display:\s*none/);
+  assert.match(wide, /\.holdings-details\.has-ref\s*\{[^}]*display:\s*flex[^}]*flex-wrap:\s*wrap[^}]*align-items:\s*baseline/);
+  assert.match(wide, /\.holdings-details\.has-ref \.holdings-detail\s*\{[^}]*white-space:\s*nowrap/);
+  assert.match(wide, /\.holdings-details\.has-ref\.is-split \.holdings-detail\s*\{[^}]*flex-basis:\s*100%/);
+  assert.match(wide, /\.holdings-details\.has-ref\.is-split \.holdings-separator\s*\{[^}]*display:\s*none/);
+  assert.match(wide, /\.holdings-details\.has-ref\.is-split \.mony-ref-value\s*\{[^}]*min-inline-size:\s*6ch[^}]*text-align:\s*end/);
+});
+
 const paletteOf = (text, prefix) => [...text.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
   .filter(([, selector]) => prefix.test(selector))
   .flatMap(([, , body]) => [...body.matchAll(/--jk-([\w-]+):\s*(#[\da-f]{6})\b/gi)].map(([, name, value]) => [name, value]));

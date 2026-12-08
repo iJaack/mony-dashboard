@@ -45,3 +45,13 @@ Visual checks span Light/Ombra, normal/reduced motion and 200% zoom. Text thresh
 - U+202F follows the approved markup and Builder brief, rather than the U+2009 prose. Flag for Designer review. D1 remains approved review scope, no behavior decision outstanding.
 - Readiness: approved for development by Giacomo on December 8, 2026. Local candidate only; revert local commits if needed. No push, pull request, merge, or deploy.
 - Execution slices: baseline, pure policy/markup red-green, destinations and visual contracts red-green, renderer and repeat-render red-green, fixture-only red-green, final Testlab gates and handoff.
+
+## Round 2, PR 13 Designer review
+
+Implement the supplied prototype from `FIX-ROUND-2.md`, not a new design. Scope remains the static dashboard with synthetic fixtures and a local-only candidate.
+
+| Review item | Story | Acceptance and verification |
+| --- | --- | --- |
+| Drawdown baseline and bracket | US-06 | Label's first baseline matches the value; wrapped brackets are right-aligned, while brackets stay inline when space permits. Grid starts at 260px of container width. CSS contracts locally; Builder rechecks 233, 669 and 2560px. |
+| Holdings details | US-06 | Balance and Weight stay inline where each row fits; only split rows reserve the aligned number width. Re-evaluate after rendering, resize and font readiness. CSS and VM lifecycle tests locally; Builder rechecks the supplied width sequence. |
+| Signals spoken separator | US-05 | A hidden comma precedes the dated quote only when there is a price reference, within or over; no change without the pair. Renderer VM locally; Builder rechecks the accessibility tree. |

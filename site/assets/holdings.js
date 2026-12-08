@@ -42,6 +42,29 @@
   }
 
   const rows = new Map();
+  let observingDetails = false;
+  let splitFrame = null;
+
+  function syncDetailsSplit(group) {
+    const details = [...group.querySelectorAll('.holdings-details.has-ref')];
+    // Measure the natural wrap before applying the split-only styles to any row.
+    for (const detail of details) detail.classList.remove('is-split');
+    const split = details.map((detail) => {
+      const parts = detail.querySelectorAll(':scope > .holdings-detail');
+      return parts.length === 2 && parts[1].getBoundingClientRect().top - parts[0].getBoundingClientRect().top > 2;
+    });
+    details.forEach((detail, i) => detail.classList.toggle('is-split', split[i]));
+  }
+
+  function scheduleDetailsSplit() {
+    if (splitFrame !== null) return;
+    splitFrame = requestAnimationFrame(() => {
+      splitFrame = null;
+      const group = document.getElementById('holdings-figures');
+      if (group) syncDetailsSplit(group);
+    });
+  }
+
   function render(positions, history, now, allocation) {
     const group = document.getElementById('holdings-figures');
     if (!group) return;
@@ -136,6 +159,12 @@
       entry.unavailableObserver?.disconnect();
       entry.node.remove();
       rows.delete(id);
+    }
+    syncDetailsSplit(group);
+    if (!observingDetails) {
+      observingDetails = true;
+      window.addEventListener('resize', scheduleDetailsSplit);
+      document.fonts?.ready.then(scheduleDetailsSplit);
     }
   }
   window.MonyHoldings = { figureData, render, key };

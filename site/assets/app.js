@@ -621,7 +621,8 @@
       const quote = priceData?.prices?.[row.token];
       const ref = window.MonyRef.signal(quote?.priceUsd, row);
       const price = finite(quote?.priceUsd) ? window.MonyRef.markup(money(quote.priceUsd), ref) : na();
-      return `<article class="sig"><header><span class="name">${escape(row.token)}</span>${window.MonyRef.link(ref)}${gate(row)}</header><dl><div><dt>Price</dt><dd>${price}${quote ? `<small class="sub">${stamp(quote.updatedAt)}</small>` : ''}</dd></div><div><dt>Modeled</dt><dd>${row.modeledValue === null ? '—' : money(row.modeledValue)}</dd></div><div><dt>Buy level</dt><dd>${row.buyLevel === null ? '—' : money(row.buyLevel)}</dd></div><div><dt>Margin of safety</dt><dd class="${row.marginOfSafety > 0 ? 'pos' : ''}">${percent(row.marginOfSafety)}</dd></div></dl></article>`;
+      const quoteStamp = quote ? `${ref ? '<span class="visually-hidden">, </span>' : ''}<small class="sub">${stamp(quote.updatedAt)}</small>` : '';
+      return `<article class="sig"><header><span class="name">${escape(row.token)}</span>${window.MonyRef.link(ref)}${gate(row)}</header><dl><div><dt>Price</dt><dd>${price}${quoteStamp}</dd></div><div><dt>Modeled</dt><dd>${row.modeledValue === null ? '—' : money(row.modeledValue)}</dd></div><div><dt>Buy level</dt><dd>${row.buyLevel === null ? '—' : money(row.buyLevel)}</dd></div><div><dt>Margin of safety</dt><dd class="${row.marginOfSafety > 0 ? 'pos' : ''}">${percent(row.marginOfSafety)}</dd></div></dl></article>`;
     }).join('');
     updated('signals-updated', data.updatedAt);
     el('signals-updated').insertAdjacentHTML('beforeend', `<br>Quotes: ${priceData ? time(priceData.updatedAt) : 'unavailable'}. Each price shows its own timestamp.`);

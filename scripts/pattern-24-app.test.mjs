@@ -156,3 +156,16 @@ test('US-01 US-02 US-04 US-05: Signals renders only eligible price brackets and 
   render();
   assert.deepEqual(cards(), first);
 });
+
+test('US-05 Round 2: Signals introduces the quote timestamp with a spoken comma only after a reference', () => {
+  const h = harness();
+  const rows = [9, 9, null, 9, 9].map((buyLevel, i) => ({ token: `SYNTH-${i}`, buyLevel, gatePass: false, modeledValue: null, marginOfSafety: null }));
+  const prices = Object.fromEntries([10, 8, 8, null].map((priceUsd, i) => [rows[i].token, { priceUsd, updatedAt: stamp }]));
+  h.renderSignals({ rows, updatedAt: stamp }, { prices, updatedAt: stamp });
+  const cells = Object.fromEntries([...h.get('signals-content').innerHTML.matchAll(/<article class="sig"><header><span class="name">([^<]+)<\/span>[^]*?<dt>Price<\/dt><dd>(.*?)<\/dd>/g)].map(([, token, cell]) => [token, cell]));
+  const separator = /<span class="visually-hidden">, <\/span><small class="sub">/;
+  for (const token of ['SYNTH-0', 'SYNTH-1']) assert.match(cells[token], separator);
+  for (const token of ['sAVAX', 'SYNTH-2', 'SYNTH-3', 'SYNTH-4']) assert.doesNotMatch(cells[token], separator);
+  for (const token of ['SYNTH-2', 'SYNTH-3']) assert.match(cells[token], /<small class="sub">/);
+  assert.doesNotMatch(cells['SYNTH-4'], /<small/);
+});
