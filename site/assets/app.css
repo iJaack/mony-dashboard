@@ -448,7 +448,6 @@ html[data-theme="dark"] .nav-area { opacity: .16; }
   .holdings-details.has-ref .holdings-detail { white-space: nowrap; }
   .holdings-details.has-ref.is-split .holdings-detail { flex-basis: 100%; }
   .holdings-details.has-ref.is-split .holdings-separator { display: none; }
-  .holdings-details.has-ref.is-split .mony-ref-value { min-inline-size: 5ch; text-align: start; }
 }
 @container (max-width: 360px) {
   .sig .mony-ref-paren { display: block; }

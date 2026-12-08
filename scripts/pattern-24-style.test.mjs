@@ -94,21 +94,17 @@ test('US-06 Round 2: Drawdown aligns to the first baseline and wraps the bracket
   assert.match(css, /@container \(min-width: 260px\)\s*\{\s*#risk-content \.spread\s*\{[^}]*display:\s*inline-grid[^}]*grid-template-columns:\s*auto auto[^}]*width:\s*100%[^}]*justify-content:\s*space-between/);
 });
 
-test('US-06 Round 2: Holdings details reserve a separate line and weight width only on split rows', () => {
+test('US-06 Round 4: Holdings details split per row without reserving weight width', () => {
   const wide = css.match(/@media \(min-width: 600px\)\s*\{((?:[^{}]|\{[^{}]*\})*)\}/)?.[1];
   assert.ok(wide);
   assert.doesNotMatch(wide, /\.holdings-details(?:\.has-ref)? \.holdings-detail\s*\{[^}]*display:\s*block/);
-  assert.doesNotMatch(style('.holdings-details .mony-ref-value'), /min-inline-size/);
+  assert.doesNotMatch(style('.holdings-details .mony-ref-value'), /\b(?:min-inline-size|text-align)\s*:/);
   assert.doesNotMatch(style('.holdings-details.has-ref .holdings-separator'), /display:\s*none/);
   assert.match(wide, /\.holdings-details\.has-ref\s*\{[^}]*display:\s*flex[^}]*flex-wrap:\s*wrap[^}]*align-items:\s*baseline/);
   assert.match(wide, /\.holdings-details\.has-ref \.holdings-detail\s*\{[^}]*white-space:\s*nowrap/);
   assert.match(wide, /\.holdings-details\.has-ref\.is-split \.holdings-detail\s*\{[^}]*flex-basis:\s*100%/);
   assert.match(wide, /\.holdings-details\.has-ref\.is-split \.holdings-separator\s*\{[^}]*display:\s*none/);
-  const splitWeight = wide.match(/\.holdings-details\.has-ref\.is-split \.mony-ref-value\s*\{([^}]*)\}/)?.[1];
-  assert.ok(splitWeight);
-  assert.match(splitWeight, /min-inline-size:\s*5ch\s*;/);
-  assert.match(splitWeight, /text-align:\s*start\s*;/);
-  assert.doesNotMatch(splitWeight, /\b6ch\b/);
+  assert.doesNotMatch(wide, /\.holdings-details\.has-ref\.is-split\s+\.mony-ref-value\b/);
 });
 
 const paletteOf = (text, prefix) => [...text.matchAll(/([^{}]+)\{([^{}]*)\}/g)]

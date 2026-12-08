@@ -59,3 +59,7 @@ Implement the supplied prototype from `FIX-ROUND-2.md`, not a new design. Scope 
 ## Round 3, PR 13 Designer review
 
 US-06, SPEC v1.2 Condition 1: use a 5ch start-aligned weight number on split Holdings rows so `Weight` keeps its normal space and the opening brackets still align. The existing style contract guards the exact split-only declaration and rejects 6ch. Builder verifies glyph spacing and bracket alignment on the local candidate with synthetic fixtures. One-line rows and U+202F are unchanged; Condition 2 (600px label block) is deferred.
+
+## Round 4, PR 13 Designer review
+
+US-06 supersedes Round 3: Holdings weights use their natural width even on split rows. Keep normal spacing after `Weight` and only U+202F before the bracket; accept the roughly 8.1 px earlier opening bracket for one-digit split weights. The style test guards against a reserved width or alignment override. Builder checks rendered spacing with synthetic fixtures; the split behavior and deferred 600px label issue are unchanged.
