@@ -104,7 +104,11 @@ test('US-06 Round 2: Holdings details reserve a separate line and weight width o
   assert.match(wide, /\.holdings-details\.has-ref \.holdings-detail\s*\{[^}]*white-space:\s*nowrap/);
   assert.match(wide, /\.holdings-details\.has-ref\.is-split \.holdings-detail\s*\{[^}]*flex-basis:\s*100%/);
   assert.match(wide, /\.holdings-details\.has-ref\.is-split \.holdings-separator\s*\{[^}]*display:\s*none/);
-  assert.match(wide, /\.holdings-details\.has-ref\.is-split \.mony-ref-value\s*\{[^}]*min-inline-size:\s*6ch[^}]*text-align:\s*end/);
+  const splitWeight = wide.match(/\.holdings-details\.has-ref\.is-split \.mony-ref-value\s*\{([^}]*)\}/)?.[1];
+  assert.ok(splitWeight);
+  assert.match(splitWeight, /min-inline-size:\s*5ch\s*;/);
+  assert.match(splitWeight, /text-align:\s*start\s*;/);
+  assert.doesNotMatch(splitWeight, /\b6ch\b/);
 });
 
 const paletteOf = (text, prefix) => [...text.matchAll(/([^{}]+)\{([^{}]*)\}/g)]

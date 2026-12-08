@@ -55,3 +55,7 @@ Implement the supplied prototype from `FIX-ROUND-2.md`, not a new design. Scope 
 | Drawdown baseline and bracket | US-06 | Label's first baseline matches the value; wrapped brackets are right-aligned, while brackets stay inline when space permits. Grid starts at 260px of container width. CSS contracts locally; Builder rechecks 233, 669 and 2560px. |
 | Holdings details | US-06 | Balance and Weight stay inline where each row fits; only split rows reserve the aligned number width. Re-evaluate after rendering, resize and font readiness. CSS and VM lifecycle tests locally; Builder rechecks the supplied width sequence. |
 | Signals spoken separator | US-05 | A hidden comma precedes the dated quote only when there is a price reference, within or over; no change without the pair. Renderer VM locally; Builder rechecks the accessibility tree. |
+
+## Round 3, PR 13 Designer review
+
+US-06, SPEC v1.2 Condition 1: use a 5ch start-aligned weight number on split Holdings rows so `Weight` keeps its normal space and the opening brackets still align. The existing style contract guards the exact split-only declaration and rejects 6ch. Builder verifies glyph spacing and bracket alignment on the local candidate with synthetic fixtures. One-line rows and U+202F are unchanged; Condition 2 (600px label block) is deferred.
