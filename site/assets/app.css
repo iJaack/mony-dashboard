@@ -266,24 +266,41 @@ a.jk-a:hover, a.jk-a:focus-visible { color: var(--jk-ink); }
 /* Numerical lists use the shared data density, leaving other rows airy. */
 .jk-rows li { padding-block: var(--jk-row-pad-data); }
 .rows-venues { --jk-cols: minmax(0, 1fr) auto; }
-.rows-rules { --jk-cols: 112px minmax(0, 1fr) auto; }
-.rows-rules li > span:not(.m):not(.r) {
+.rows-rules { --jk-cols: max-content 112px minmax(0, 1fr) auto; }
+.rows-rules li {
+  column-gap: var(--jk-s3);
+  scroll-margin-top: var(--jk-top-clearance);
+  scroll-margin-bottom: var(--jk-dock-clearance);
+}
+.rows-rules li:target {
+  background: linear-gradient(90deg, transparent, var(--jk-accent-wash) 5% 95%, transparent);
+}
+.mony-rule-address {
+  position: relative;
+  min-inline-size: 4ch;
+  font-size: var(--jk-fs-xs);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--jk-ink);
+}
+.rows-rules li > span:not(.mony-rule-address):not(.m):not(.r) {
   white-space: normal;
   overflow: visible;
   text-overflow: unset;
   overflow-wrap: break-word;
 }
 @container (max-width: 340px) {
-  .rows-rules li { grid-template-columns: max-content minmax(0, 1fr); }
-  .rows-rules .m { grid-column: 1; grid-row: 1; }
-  .rows-rules .r { grid-column: 2; grid-row: 1; justify-self: end; white-space: normal; }
-  .rows-rules li > span:not(.m):not(.r) { grid-column: 1 / -1; grid-row: 2; }
+  .rows-rules li { grid-template-columns: max-content minmax(0, max-content) minmax(0, 1fr); }
+  .rows-rules .mony-rule-address { grid-column: 1; grid-row: 1; }
+  .rows-rules .m { grid-column: 2; grid-row: 1; overflow-wrap: anywhere; }
+  .rows-rules .r { grid-column: 3; grid-row: 1; justify-self: end; white-space: normal; }
+  .rows-rules li > span:not(.mony-rule-address):not(.m):not(.r) { grid-column: 1 / -1; grid-row: 2; }
 }
 .rows-forecast { --jk-cols: 92px minmax(0, 1fr) auto minmax(88px, 140px); }
 .band { min-width: 0; }
 .band svg { display: block; width: 100%; height: 8px; }
 @container (max-width: 640px) {
-  .rows-rules { --jk-cols: 88px minmax(0, 1fr) auto !important; }
+  .rows-rules { --jk-cols: max-content 88px minmax(0, 1fr) auto !important; }
   .rows-venues { --jk-cols: minmax(0, 1fr) auto !important; }
 }
 /* The probability band is the chart. Below ~560px it cannot keep a fourth
@@ -366,6 +383,64 @@ html[data-theme="dark"] .nav-area { opacity: .16; }
   .sig dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+/* Pattern 24: the explicit break opportunity is between complete tokens. */
+.mony-ref {
+  position: relative;
+  display: inline-block;
+  max-inline-size: 100%;
+  white-space: normal;
+}
+.mony-ref-value {
+  display: inline-block;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.mony-ref-paren {
+  display: inline-block;
+  white-space: nowrap;
+  font-size: var(--jk-fs-note);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--jk-ink-2);
+  letter-spacing: normal;
+  line-height: 1.4;
+}
+#savax-value .mony-ref-paren { font-size: var(--jk-fs-body); }
+#risk-content .spread strong { min-width: 0; text-align: right; }
+.holdings-details .mony-ref-value { color: var(--jk-ink); }
+.holdings-details .mony-ref-paren { font-size: var(--jk-fs-xs); }
+.mony-ref-value.is-over { color: var(--jk-fail); }
+.mony-xref {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding-inline: 3px;
+  color: var(--jk-accent-text);
+  font-size: var(--jk-fs-xs);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums lining-nums;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.holdings-identity { display: flex; align-items: baseline; gap: var(--jk-s2); }
+.holdings-name { min-inline-size: 0; }
+.holdings-identity .mony-xref { flex: none; margin-block: -12px; margin-inline-start: auto; }
+.sig header:has(.mony-xref) { flex-wrap: wrap; column-gap: var(--jk-s2); row-gap: 0; }
+.sig header .mony-xref { margin-inline-start: auto; }
+.sig header .name { min-inline-size: 0; overflow-wrap: anywhere; }
+@media (min-width: 600px) {
+  .holdings-details.has-ref .holdings-detail { display: block; white-space: normal; }
+  .holdings-details.has-ref .holdings-separator { display: none; }
+  .holdings-details .mony-ref-value { min-inline-size: 6ch; text-align: end; }
+}
+@container (max-width: 360px) {
+  .sig .mony-ref-paren { display: block; }
+}
+
 /* Near-square inner display, and the wide-but-short folded landscape.
    Desktop chapters stay one column so the measure does not split at 1440. */
 @container (min-width: 540px) and (max-width: 1100px) {
@@ -387,6 +462,7 @@ html[data-theme="dark"] .nav-area { opacity: .16; }
     align-items: start;
   }
   #risk-content > .risk-basis { grid-column: 1 / -1; }
+  #risk-content .mony-ref-paren { display: block; }
 }
 .feed p, .tx p { max-width: 68ch; }
 
