@@ -431,7 +431,7 @@ html[data-theme="dark"] .nav-area { opacity: .16; }
 .holdings-identity .mony-xref { flex: none; margin-block: -12px; margin-inline-start: auto; }
 .sig header:has(.mony-xref) { flex-wrap: wrap; column-gap: var(--jk-s2); row-gap: 0; }
 .sig header .mony-xref { margin-inline-start: auto; }
-.sig header .name { min-inline-size: 0; overflow-wrap: anywhere; }
+.sig header:has(.mony-xref) .name { min-inline-size: 0; overflow-wrap: anywhere; }
 @media (min-width: 600px) {
   .holdings-details.has-ref .holdings-detail { display: block; white-space: normal; }
   .holdings-details.has-ref .holdings-separator { display: none; }

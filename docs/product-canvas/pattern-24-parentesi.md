@@ -23,8 +23,8 @@ Reuse vendored Forma 2.2.0 tokens and the site's actual typography, figure rende
 
 | Screen/surface | Story IDs | Reuse | Layout and adaptive rule | Gap addressed |
 | --- | --- | --- | --- | --- |
-| `/#limits`, sAVAX hero and two drawdown rows | US-01/02/05/06 | `.jk-big`, existing count, `.gauge` | 17px hero / 14px drawdown reference, baseline alignment. At 669px the 278px gauge columns wrap bracket beneath the right-aligned value; 426px folded gauge fits inline. A three-digit hero can wrap at 314px. | Animation updates value only, with the reference updated on the same render. |
-| `/#limits`, Treasury rules | US-03/04/05/06 | `.jk-rows`, label tokens, floating bar/dock clearance | First column ~4ch, 12px gap, 12.5px bold. Under 340px container width address/name/value stay on top and description moves below. | Native anchor plus edge-fading wash, no animation. |
+| `/#rules`, sAVAX hero and two drawdown rows | US-01/02/05/06 | `.jk-big`, existing count, `.gauge` | 17px hero / 14px drawdown reference, baseline alignment. At 669px the 278px gauge columns wrap bracket beneath the right-aligned value; 426px folded gauge fits inline. A three-digit hero can wrap at 314px. | Animation updates value only, with the reference updated on the same render. |
+| `/#rules`, Treasury rules | US-03/04/05/06 | `.jk-rows`, label tokens, floating bar/dock clearance | First column ~4ch, 12px gap, 12.5px bold. Under 340px container width address/name/value stay on top and description moves below. | Native anchor plus edge-fading wash, no animation. |
 | `/#holdings`, asset label/details | US-01/02/04/05/06 | JaackFigure, venue/details and history alternative text | 12.5px bracket. 182–207px Duo-open label separates Balance and Weight; folded 426px keeps one line if it fits. Align inline opening parentheses in wide layouts. | Named link at label's right, not in the USD reading. |
 | `/#signals`, Price and card head | US-01/02/04/05/06 | Existing card, price, timestamp, badge | 14px bracket fits inline where available; under the price at 133px Duo-open and 169px wide-grid cells, above timestamp. | Named link before badge. |
 
