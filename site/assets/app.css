@@ -440,6 +440,9 @@ html[data-theme="dark"] .nav-area { opacity: .16; }
 @container (max-width: 360px) {
   .sig .mony-ref-paren { display: block; }
 }
+@container (max-width: 240px) {
+  .sig dl:has(.mony-ref) > :first-child { grid-column: 1 / -1; }
+}
 
 /* Near-square inner display, and the wide-but-short folded landscape.
    Desktop chapters stay one column so the measure does not split at 1440. */

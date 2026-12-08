@@ -65,6 +65,10 @@ test('US-02 US-06: brackets stay whole and ink-2, only over-limit numbers change
   }
 });
 
+test('US-06: the price uses both grid tracks on very narrow cards without splitting the reference', () => {
+  assert.match(css, /@container \(max-width: 240px\)\s*\{\s*\.sig dl:has\(\.mony-ref\) > :first-child\s*\{\s*grid-column:\s*1 \/ -1/);
+});
+
 const paletteOf = (text, prefix) => [...text.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
   .filter(([, selector]) => prefix.test(selector))
   .flatMap(([, , body]) => [...body.matchAll(/--jk-([\w-]+):\s*(#[\da-f]{6})\b/gi)].map(([, name, value]) => [name, value]));
