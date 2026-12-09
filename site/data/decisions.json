@@ -1,6 +1,20 @@
 {
-  "updatedAt": "2026-12-06T17:23:46.000Z",
+  "updatedAt": "2026-12-09T17:15:00.000Z",
   "decisions": [
+    {
+      "id": "2026-12-09-btc-stop-breakeven",
+      "date": "2026-12-09T17:15:00.000Z",
+      "outcome": "no_op",
+      "title": "BTC leg up 9%, stop moved to breakeven",
+      "reason": "BTC rallied about 9.8% in 24 hours and the rebound leg bought at about 46,600 now sits near 50,900, up about 9%. No sale yet: the leg is still below its 54,500 target. The stop was raised from 43,750 to about 46,900, the entry price plus round-trip costs, so the gain can no longe",
+      "asset": "BTC.b",
+      "action": "none",
+      "size": {
+        "amount": 0,
+        "asset": "USDC",
+        "usd": 0
+      }
+    },
     {
       "id": "2026-12-06-btc-rebound-entry",
       "date": "2026-12-06T17:23:46.000Z",
