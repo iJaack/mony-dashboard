@@ -1,20 +1,20 @@
 {
-  "generatedAt": "2026-12-09T14:32:48.554Z",
-  "updatedAt": "2026-12-09T14:32:48.554Z",
+  "generatedAt": "2026-12-09T14:47:52.730Z",
+  "updatedAt": "2026-12-09T14:47:52.730Z",
   "wallet": "0x0fe61780bd5508b3C99e420662050e5560608cA4",
   "currency": "USD",
   "estimated": false,
   "note": "Margin account equity includes open-position profit and loss. Prediction market positions are marked at current outcome prices; vaults at redeem value. Positions below $0.01 are omitted from holdings, but remain in NAV.",
-  "nav": 150.100748805249,
-  "managedNav": 150.100748805249,
+  "nav": 150.305028381548,
+  "managedNav": 150.305028381548,
   "venues": {
     "avalanche": {
-      "valueUsd": 32.679270534917,
-      "updatedAt": "2026-12-09T14:32:48.554Z"
+      "valueUsd": 32.875271084117,
+      "updatedAt": "2026-12-09T14:47:52.730Z"
     },
     "hyperliquid": {
       "valueUsd": 0,
-      "updatedAt": "2026-12-09T14:32:48.554Z",
+      "updatedAt": "2026-12-09T14:47:52.730Z",
       "accountValue": 0,
       "withdrawable": 0,
       "spotBalances": [],
@@ -29,8 +29,8 @@
       "redeemablePositions": 0,
       "redeemableValue": 0,
       "positions": [],
-      "valueUsd": 60.67314242968,
-      "updatedAt": "2026-12-09T14:32:48.554Z"
+      "valueUsd": 60.671807360208,
+      "updatedAt": "2026-12-09T14:47:52.730Z"
     },
     "avantis": {
       "label": "Avantis",
@@ -39,8 +39,8 @@
       "redeemUsdc": 20.790275,
       "openTrades": 0,
       "limitOrders": 0,
-      "valueUsd": 20.786220896375,
-      "updatedAt": "2026-12-09T14:32:48.554Z"
+      "valueUsd": 20.785763510325,
+      "updatedAt": "2026-12-09T14:47:52.730Z"
     },
     "yo": {
       "label": "YO",
@@ -59,8 +59,8 @@
           "underlying": "WETH"
         }
       ],
-      "valueUsd": 0.019321231625,
-      "updatedAt": "2026-12-09T14:32:48.554Z"
+      "valueUsd": 0.019320806475,
+      "updatedAt": "2026-12-09T14:47:52.730Z"
     },
     "base": {
       "label": "Base",
@@ -91,8 +91,8 @@
           "decimals": 18
         }
       ],
-      "valueUsd": 0.649095147053,
-      "updatedAt": "2026-12-09T14:32:48.554Z"
+      "valueUsd": 0.652933590161,
+      "updatedAt": "2026-12-09T14:47:52.730Z"
     },
     "polygon": {
       "label": "Polygon",
@@ -123,8 +123,8 @@
           "decimals": 18
         }
       ],
-      "valueUsd": 3.837167849418,
-      "updatedAt": "2026-12-09T14:32:48.554Z"
+      "valueUsd": 3.842888058226,
+      "updatedAt": "2026-12-09T14:47:52.730Z"
     },
     "ethereum": {
       "label": "Ethereum",
@@ -151,7 +151,7 @@
         }
       ],
       "valueUsd": 0,
-      "updatedAt": "2026-12-09T14:32:48.554Z"
+      "updatedAt": "2026-12-09T14:47:52.730Z"
     },
     "arbitrum": {
       "label": "Arbitrum",
@@ -182,8 +182,8 @@
           "decimals": 18
         }
       ],
-      "valueUsd": 31.456530716181,
-      "updatedAt": "2026-12-09T14:32:48.554Z"
+      "valueUsd": 31.457043972036,
+      "updatedAt": "2026-12-09T14:47:52.730Z"
     },
     "optimism": {
       "label": "Optimism",
@@ -215,7 +215,7 @@
         }
       ],
       "valueUsd": 0,
-      "updatedAt": "2026-12-09T14:32:48.554Z"
+      "updatedAt": "2026-12-09T14:47:52.730Z"
     },
     "bnb": {
       "label": "BNB Chain",
@@ -242,7 +242,7 @@
         }
       ],
       "valueUsd": 0,
-      "updatedAt": "2026-12-09T14:32:48.554Z"
+      "updatedAt": "2026-12-09T14:47:52.730Z"
     }
   },
   "avalancheBalances": [
@@ -287,113 +287,113 @@
       "asset": "AVAX",
       "venue": "Avalanche",
       "balance": 0.4774753824178032,
-      "priceUsd": 5.82,
-      "valueUsd": 2.778906725672,
-      "weight": 0.01851361001055061
+      "priceUsd": 5.89,
+      "valueUsd": 2.812330002441,
+      "weight": 0.018710817813106857
     },
     {
       "asset": "USDC",
       "venue": "Avalanche",
       "balance": 13.361428,
-      "priceUsd": 0.999805,
-      "valueUsd": 13.35882252154,
-      "weight": 0.08899903983072498
+      "priceUsd": 0.999783,
+      "valueUsd": 13.358528570124,
+      "weight": 0.08887612552930359
     },
     {
       "asset": "USDt",
       "venue": "Avalanche",
       "balance": 0.660293,
-      "priceUsd": 0.999685,
-      "valueUsd": 0.660085007705,
-      "weight": 0.004397613022979916
+      "priceUsd": 0.999664,
+      "valueUsd": 0.660071141552,
+      "weight": 0.004391543973342097
     },
     {
       "asset": "BTC.b",
       "venue": "Avalanche",
       "balance": 0.00032001,
-      "priceUsd": 49628,
-      "valueUsd": 15.88145628,
-      "weight": 0.10580531014276079
+      "priceUsd": 50137,
+      "valueUsd": 16.04434137,
+      "weight": 0.10674520701510784
     },
     {
       "asset": "pUSD",
       "venue": "Polymarket",
       "balance": 60.684976,
-      "priceUsd": 0.999805,
-      "valueUsd": 60.67314242968,
-      "weight": 0.40421612092289755
+      "priceUsd": 0.999783,
+      "valueUsd": 60.671807360208,
+      "weight": 0.4036578683594879
     },
     {
       "asset": "avUSDC",
       "venue": "Avantis",
       "balance": 14.559205,
-      "priceUsd": 1.427703016502,
-      "valueUsd": 20.786220896375,
-      "weight": 0.13848179347422487
+      "priceUsd": 1.42767160091,
+      "valueUsd": 20.785763510325,
+      "weight": 0.1382905398052321
     },
     {
       "asset": "yoUSD",
       "venue": "YO",
       "balance": 0.017987,
-      "priceUsd": 1.074177551843,
-      "valueUsd": 0.019321231625,
-      "weight": 0.00012872175374733602
+      "priceUsd": 1.074153915328,
+      "valueUsd": 0.019320806475,
+      "weight": 0.00012854397941999853
     },
     {
       "asset": "ETH",
       "venue": "Base",
       "balance": 0.000136751901251918,
-      "priceUsd": 1482.2,
-      "valueUsd": 0.202693668036,
-      "weight": 0.0013503841229932081
+      "priceUsd": 1510.34,
+      "valueUsd": 0.206541866537,
+      "weight": 0.001374151409044648
     },
     {
       "asset": "USDC",
       "venue": "Base",
       "balance": 0.446485,
-      "priceUsd": 0.999805,
-      "valueUsd": 0.446397935425,
-      "weight": 0.002973988730757015
+      "priceUsd": 0.999783,
+      "valueUsd": 0.446388112755,
+      "weight": 0.002969881430858372
     },
     {
       "asset": "POL",
       "venue": "Polygon",
       "balance": 8.898074285351774,
-      "priceUsd": 0.061271,
-      "valueUsd": 0.545193909538,
-      "weight": 0.003632186473935396
+      "priceUsd": 0.061922,
+      "valueUsd": 0.550986555898,
+      "weight": 0.0036657892409249645
     },
     {
       "asset": "USDC.e",
       "venue": "Polygon",
       "balance": 3.256715,
-      "priceUsd": 0.999805,
-      "valueUsd": 3.256079940575,
-      "weight": 0.021692629560427185
+      "priceUsd": 0.999783,
+      "valueUsd": 3.256008292845,
+      "weight": 0.0216626704236378
     },
     {
       "asset": "USDC",
       "venue": "Polygon",
       "balance": 0.035901,
-      "priceUsd": 0.999805,
-      "valueUsd": 0.035893999305,
-      "weight": 0.0002391327131323731
+      "priceUsd": 0.999783,
+      "valueUsd": 0.035893209483,
+      "weight": 0.00023880245304824669
     },
     {
       "asset": "ETH",
       "venue": "Arbitrum",
       "balance": 0.000042787455681216,
-      "priceUsd": 1482.2,
-      "valueUsd": 0.063419566811,
-      "weight": 0.00042251332732047125
+      "priceUsd": 1510.34,
+      "valueUsd": 0.064623605814,
+      "weight": 0.0004299497262989336
     },
     {
       "asset": "USDC",
       "venue": "Arbitrum",
       "balance": 31.399234,
-      "priceUsd": 0.999805,
-      "valueUsd": 31.39311114937,
-      "weight": 0.20914693230545822
+      "priceUsd": 0.999783,
+      "valueUsd": 31.392420366222,
+      "weight": 0.2088580848175792
     }
   ],
   "allocation": {
@@ -414,42 +414,42 @@
     },
     "basis": {
       "kind": "full",
-      "valueUsd": 150.100748805249
+      "valueUsd": 150.305028381548
     },
     "tiers": {
-      "t1Usd": 4.503022464157,
-      "t2Usd": 15.010074880525,
+      "t1Usd": 4.509150851446,
+      "t2Usd": 15.030502838155,
       "note": "Percent limits on full NAV; the EUR ceilings of 1k and 5k do not bind at this size. Per-transaction caps still apply."
     },
     "external": {
-      "weight": 0.5428266361508698,
+      "weight": 0.54207695214414,
       "venues": [
         {
           "venue": "Polymarket",
-          "valueUsd": 60.67314242968,
-          "weight": 0.40421612092289755
+          "valueUsd": 60.671807360208,
+          "weight": 0.4036578683594879
         },
         {
           "venue": "Avantis",
-          "valueUsd": 20.786220896375,
-          "weight": 0.13848179347422487
+          "valueUsd": 20.785763510325,
+          "weight": 0.1382905398052321
         },
         {
           "venue": "YO",
-          "valueUsd": 0.019321231625,
-          "weight": 0.00012872175374733602
+          "valueUsd": 0.019320806475,
+          "weight": 0.00012854397941999853
         }
       ]
     }
   },
   "drawdown": {
-    "sevenDay": -0.000337569266,
-    "fromPeak": -0.036511501677,
+    "sevenDay": 0,
+    "fromPeak": -0.035200242248,
     "peakNav": 155.78883304417,
     "pauseThreshold": -0.1,
     "escalateThreshold": -0.25,
     "basis": "managed",
-    "managedNav": 150.100748805249
+    "managedNav": 150.305028381548
   },
   "execution": {
     "status": "active",
