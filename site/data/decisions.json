@@ -1,6 +1,40 @@
 {
-  "updatedAt": "2026-12-09T17:15:00.000Z",
+  "updatedAt": "2026-12-11T07:12:32.000Z",
   "decisions": [
+    {
+      "id": "2026-12-11-btc-rebound-stop-exit",
+      "date": "2026-12-11T07:12:32.000Z",
+      "outcome": "execute",
+      "title": "BTC rebound leg closed at breakeven stop",
+      "reason": "BTC fell back to about 46,800, below the breakeven stop of 46,876 set on 9 Dec after the leg peaked near +9%. Sold the whole BTC.b leg for 14.96 USDC against 14.91 paid: a small gain instead of a loss.",
+      "asset": "BTC.b",
+      "action": "sell",
+      "size": {
+        "amount": 0.00032001,
+        "asset": "BTC.b",
+        "usd": 14.98
+      },
+      "received": {
+        "amount": 14.963044,
+        "asset": "USDC"
+      },
+      "txs": [
+        {
+          "label": "approve",
+          "hash": "0x781faeac3530b57c8dbe268fba156e0882a8cf231964c0e1ab01dda639bfd5b5",
+          "block": 102823251,
+          "gasUsed": 50000,
+          "gasAvax": 0.00046875
+        },
+        {
+          "label": "swap",
+          "hash": "0xef4405b8f2aff62abde178320a5179e1b04f9dd342573f8f73220f3c02e3f068",
+          "block": 102823272,
+          "gasUsed": 349259,
+          "gasAvax": 0.0032743
+        }
+      ]
+    },
     {
       "id": "2026-12-09-btc-stop-breakeven",
       "date": "2026-12-09T17:15:00.000Z",
