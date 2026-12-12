@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-11",
+  "asOf": "2026-12-12",
   "source": "Forecast book",
   "rows": [
     {
@@ -219,18 +219,6 @@
       "market": "Resolved Yes"
     },
     {
-      "title": "US–Iran ceasefire holds through the Nov 3 midterms (no US strike)",
-      "band": [
-        0.86,
-        0.99
-      ],
-      "confidence": "Medium",
-      "horizon": "2026-11-03",
-      "staleAfter": "2026-11-04",
-      "lastReviewed": "2026-11-03",
-      "market": "Resolved No (US strike on Qeshm, 2 Nov)"
-    },
-    {
       "title": "Democrats win the US House in the 2026 midterms",
       "band": [
         0.88,
@@ -317,13 +305,13 @@
     {
       "title": "Israel–Iran ceasefire holds through Dec 31 (no strikes)",
       "band": [
-        0.61,
-        0.91
+        0.74,
+        0.98
       ],
       "confidence": "Low",
       "horizon": "2026-12-31",
-      "staleAfter": "2026-12-14",
-      "lastReviewed": "2026-12-09",
+      "staleAfter": "2026-12-16",
+      "lastReviewed": "2026-12-12",
       "market": "Polymarket Yes 0.865"
     },
     {
@@ -581,13 +569,13 @@
     {
       "title": "Bitcoin dips to $40k by Dec 31",
       "band": [
-        0.23,
-        0.53
+        0.2,
+        0.46
       ],
       "confidence": "Low",
       "horizon": "2026-12-31",
-      "staleAfter": "2026-12-14",
-      "lastReviewed": "2026-12-10",
+      "staleAfter": "2026-12-16",
+      "lastReviewed": "2026-12-12",
       "market": "Polymarket Yes 0.35"
     },
     {
@@ -601,6 +589,18 @@
       "staleAfter": "2026-12-15",
       "lastReviewed": "2026-12-11",
       "market": "Resolved Yes"
+    },
+    {
+      "title": "Fed hikes exactly 25bp at Jan 2027 FOMC",
+      "band": [
+        0.54,
+        0.84
+      ],
+      "confidence": "Medium",
+      "horizon": "2027-01-27",
+      "staleAfter": "2026-12-19",
+      "lastReviewed": "2026-12-12",
+      "market": "Polymarket 0.745"
     }
   ]
 }
