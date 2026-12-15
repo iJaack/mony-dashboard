@@ -128,7 +128,8 @@ test('NAV chart and favicon use the Ombra accent', async () => {
   assert.match(css, /html\[data-theme="dark"\] \.nav-area\s*\{ opacity: \.16; \}/);
   const favicon = await read('site/favicon.svg');
   assert.match(favicon, /<rect\b[^>]*fill="#130e0b"/);
-  assert.match(favicon, /<text\b[^>]*fill="#708ea2"/);
+  assert.match(favicon, /<path\b[^>]*fill="#708ea2"/);
+  assert.doesNotMatch(favicon, /<text\b/);
 });
 
 test('menu is a deferred self-hosted enhancement under the existing CSP', async () => {
