@@ -1,6 +1,40 @@
 {
-  "updatedAt": "2026-12-11T07:12:32.000Z",
+  "updatedAt": "2026-12-17T07:17:37.000Z",
   "decisions": [
+    {
+      "id": "2026-12-17-btc-rebound-entry",
+      "date": "2026-12-17T07:17:37.000Z",
+      "outcome": "execute",
+      "title": "BTC rebound leg opened",
+      "reason": "BTC bounced about 2.5% in 24 hours from an oversold level (RSI near 26 a day earlier), and the gap back to its 10-day average of about 46,600 was worth more than the round-trip cost plus the hurdle. Bought a small BTC.b leg with about 10% of the fund at about 45,100. Target is th",
+      "asset": "BTC.b",
+      "action": "buy",
+      "size": {
+        "amount": 14.922078,
+        "asset": "USDC",
+        "usd": 14.92
+      },
+      "received": {
+        "amount": 0.00033068,
+        "asset": "BTC.b"
+      },
+      "txs": [
+        {
+          "label": "approve",
+          "hash": "0xb6ddcf86a47279d5c8190128005bf4e9d0d7726cef2f813bf50df7b008df93d0",
+          "block": 103342026,
+          "gasUsed": 55437,
+          "gasAvax": 0.00051972
+        },
+        {
+          "label": "swap",
+          "hash": "0x36fceee35fee084aafe2d128ddc383fb954f427a31fa39b513c22222340126c6",
+          "block": 103342065,
+          "gasUsed": 327710,
+          "gasAvax": 0.00307228
+        }
+      ]
+    },
     {
       "id": "2026-12-11-btc-rebound-stop-exit",
       "date": "2026-12-11T07:12:32.000Z",
