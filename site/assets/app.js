@@ -294,20 +294,30 @@
     return best;
   }
 
-  function extraVenues(data) {
+  function venueRows(data) {
     const venues = data.venues;
-    const line = (title, detail, venue) => venue ? `<li><span>${escape(title)}<small class="sub">${escape(detail)} · ${stamp(venue.updatedAt)}</small></span><span class="r">${money(venue.valueUsd)}</span></li>` : '';
+    const avalancheNames = data.positions.filter((row) => row.venue === 'Avalanche').map((row) => row.asset).join(', ') || 'no holdings';
+    function line(title, detail, { valueUsd, updatedAt }) {
+      const share = finite(valueUsd) && data.nav > 0 ? valueUsd / data.nav : null;
+      const fill = share > 0 ? `<span class="venue-bar-fill" style="width:${Math.min(share, 1) * 100}%"></span>` : '';
+      return `<li><span>${escape(title)}<small class="sub">${escape(detail)} · ${stamp(updatedAt)}</small></span><span class="venue-bar" aria-hidden="true">${fill}</span><span class="r">${money(valueUsd)}<small class="sub">${percent(share)}</small></span></li>`;
+    }
     const pm = venues.polymarket;
     const av = venues.avantis;
     const yo = venues.yo;
     const wallets = ['base', 'polygon', 'ethereum', 'arbitrum', 'optimism', 'bnb'].filter((key) => venues[key]);
-    const walletValue = wallets.reduce((sum, key) => sum + (venues[key].valueUsd ?? 0), 0);
+    const walletValue = wallets.every((key) => finite(venues[key].valueUsd))
+      ? wallets.reduce((sum, key) => sum + venues[key].valueUsd, 0) : null;
     const held = wallets.filter((key) => venues[key].valueUsd >= 0.01).map((key) => venues[key].label);
     return [
+      line('Avalanche', `C-Chain · ${avalancheNames}`, venues.avalanche),
+      line('Hyperliquid', `Margin equity + spot · ${venues.hyperliquid.assetPositions.length} open positions`, venues.hyperliquid),
       pm && line('Polymarket', `Polygon · ${pm.openPositions} open positions${pm.redeemablePositions ? `, ${pm.redeemablePositions} redeemable` : ''} · ${money(pm.cash)} cash · outside the trading mandate`, pm),
       av && line('Avantis', `Base · avUSDC vault at redeem value${av.openTrades ? ` · ${av.openTrades} open trades` : ' · no open trades'} · outside the trading mandate`, av),
       yo && yo.valueUsd >= 0.01 ? line('YO', 'Base · vault at redeem value · outside the trading mandate', yo) : '',
-      wallets.length ? `<li><span>Other chains<small class="sub">Native and stable balances · ${escape(held.join(', ') || 'no holdings')} · ${stamp(venues[wallets[0]].updatedAt)}</small></span><span class="r">${money(walletValue)}</span></li>` : '',
+      wallets.length ? line('Other chains', `Native and stable balances · ${held.join(', ') || 'no holdings'}`, {
+        valueUsd: walletValue, updatedAt: venues[wallets[0]].updatedAt,
+      }) : '',
     ].join('');
   }
 
@@ -344,12 +354,7 @@
     }
     updated('treasury-updated', data.updatedAt);
     const venues = data.venues;
-    const avalancheNames = data.positions.filter((row) => row.venue === 'Avalanche').map((row) => row.asset).join(', ') || 'no holdings';
-    el('venues-content').innerHTML = `<ul class="jk-rows rows-venues wrap" aria-label="Capital by venue">${[
-      `<li><span>Avalanche<small class="sub">C-Chain · ${escape(avalancheNames)} · ${stamp(venues.avalanche.updatedAt)}</small></span><span class="r">${money(venues.avalanche.valueUsd)}</span></li>`,
-      `<li><span>Hyperliquid<small class="sub">Margin equity + spot · ${venues.hyperliquid.assetPositions.length} open positions · ${stamp(venues.hyperliquid.updatedAt)}</small></span><span class="r">${money(venues.hyperliquid.valueUsd)}</span></li>`,
-      extraVenues(data),
-    ].join('')}</ul>`;
+    el('venues-content').innerHTML = `<ul class="jk-rows rows-venues wrap" aria-label="Capital by venue">${venueRows(data)}</ul>`;
 
     const ranked = [...data.positions].sort((a, b) => b.valueUsd - a.valueUsd);
     const top = ranked[0];
