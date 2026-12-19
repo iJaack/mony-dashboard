@@ -169,3 +169,52 @@ test('US-05 Round 2: Signals introduces the quote timestamp with a spoken comma 
   for (const token of ['SYNTH-2', 'SYNTH-3']) assert.match(cells[token], /<small class="sub">/);
   assert.doesNotMatch(cells['SYNTH-4'], /<small/);
 });
+
+test('Pattern 31 US-1, US-4: venue shares use full NAV and leave open positions alone', () => {
+  const h = harness();
+  const data = synthetic('treasury');
+  h.renderTreasury(data, null, null);
+  const html = () => h.get('venues-content').innerHTML;
+  assert.deepEqual([...html().matchAll(/class="r">[^<]+<small class="sub">([^<]+)/g)].map(m => m[1]),
+    ['72.3%', '25.2%', '2.5%']);
+  const positions = h.get('holdings-open').innerHTML;
+  assert.match(positions, /Open positions/);
+  assert.doesNotMatch(positions, /venue-bar|%/);
+  const { updatedAt } = data;
+  data.venues.base = { label: 'Base', valueUsd: 200, updatedAt };
+  data.venues.polygon = { label: 'Polygon', valueUsd: 200, updatedAt };
+  data.venues.avalanche.valueUsd -= 400;
+  h.renderTreasury(data, null, null);
+  assert.match(html(), /Other chains.*Base, Polygon.*\$400\.00<small class="sub">1\.0%/);
+  assert.equal(h.get('holdings-open').innerHTML, positions);
+  data.venues.yo = { valueUsd: 0.009, updatedAt };
+  h.renderTreasury(data, null, null);
+  assert.doesNotMatch(html(), />YO</);
+  data.venues.yo.valueUsd = 0.01;
+  data.venues.base.valueUsd = null;
+  h.renderTreasury(data, null, null);
+  assert.match(html(), />YO<.*Other chains/);
+  assert.doesNotMatch(html().split('Other chains')[1], /venue-bar-fill/);
+  assert.match(html(), /Other chains.*Unavailable<small class="sub">—/);
+});
+
+test('Pattern 31 US-2, US-4: empty tracks distinguish zero, missing and signed shares on refresh', () => {
+  const h = harness({ reduced: false });
+  const data = synthetic('treasury');
+  data.venues.avalanche.valueUsd = 0;
+  data.venues.hyperliquid.valueUsd = -397.6;
+  delete data.venues.polymarket.valueUsd;
+  const render = () => {
+    h.renderTreasury(data, null, null);
+    return h.get('venues-content').innerHTML;
+  };
+  const html = render();
+  assert.match(html, /\$0\.00<small class="sub">0\.0%/);
+  assert.match(html, /−1\.0%/);
+  assert.match(html, /Unavailable<small class="sub">—/);
+  assert.doesNotMatch(html, /venue-bar-fill|NaN|Infinity/);
+  data.venues.avalanche.valueUsd = 0.01;
+  assert.match(render(), /venue-bar-fill/);
+  data.nav = 0;
+  assert.doesNotMatch(render(), /venue-bar-fill|%|NaN|Infinity/);
+});

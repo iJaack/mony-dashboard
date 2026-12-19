@@ -266,6 +266,31 @@ a.jk-a:hover, a.jk-a:focus-visible { color: var(--jk-ink); }
 /* Numerical lists use the shared data density, leaving other rows airy. */
 .jk-rows li { padding-block: var(--jk-row-pad-data); }
 .rows-venues { --jk-cols: minmax(0, 1fr) auto; }
+#venues-content .rows-venues .r { white-space: nowrap; }
+#venues-content .rows-venues .venue-bar {
+  align-self: center;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--jk-hair);
+}
+#venues-content .rows-venues .venue-bar-fill {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  border-radius: inherit;
+  background: var(--jk-t2);
+}
+@container (min-width: 540px) {
+  /* Keep the tracks aligned even within the shared 640px two-column rule. */
+  #venues-content .rows-venues {
+    /* Let the track yield space to the label when the rem column grows. */
+    --jk-cols: minmax(0, 1fr) clamp(160px, 100% - 7rem - 160px, 200px) 7rem !important;
+  }
+}
+@container (width < 540px) {
+  #venues-content .rows-venues li { row-gap: var(--jk-s2); }
+  #venues-content .rows-venues .venue-bar { grid-column: 1 / -1; grid-row: 2; }
+}
 .rows-rules { --jk-cols: max-content 112px minmax(0, 1fr) auto; }
 .rows-rules li {
   column-gap: var(--jk-s3);
