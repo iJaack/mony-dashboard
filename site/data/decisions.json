@@ -1,6 +1,40 @@
 {
-  "updatedAt": "2026-12-17T07:17:37.000Z",
+  "updatedAt": "2026-12-20T07:08:00.000Z",
   "decisions": [
+    {
+      "id": "2026-12-20-btc-rebound-trailing-exit",
+      "date": "2026-12-20T07:07:34.000Z",
+      "outcome": "execute",
+      "title": "BTC rebound leg closed on trailing stop",
+      "reason": "BTC peaked at 47,313 after breaking the 46,582.6 target, then slipped back to about 46,425, under the locked trailing stop. Sold the whole BTC.b leg for about 15.34 USDC against 14.92 paid: roughly +2.8% net of costs.",
+      "asset": "BTC.b",
+      "action": "sell",
+      "size": {
+        "amount": 0.00033068,
+        "asset": "BTC.b",
+        "usd": 15.35
+      },
+      "received": {
+        "amount": 15.344992,
+        "asset": "USDC"
+      },
+      "txs": [
+        {
+          "label": "approve",
+          "hash": "0xc2bf09b17f655d179c6d5cb394b68f61e595bf6a1a300acf2fccb3a4886c0f7b",
+          "block": 103608914,
+          "gasUsed": 50000,
+          "gasAvax": 0.00046875
+        },
+        {
+          "label": "swap",
+          "hash": "0xff97613e1ee248dd302532fbaa428309ea27e374fe356a670050ae6bca9aa519",
+          "block": 103608943,
+          "gasUsed": 341110,
+          "gasAvax": 0.00319791
+        }
+      ]
+    },
     {
       "id": "2026-12-17-btc-rebound-entry",
       "date": "2026-12-17T07:17:37.000Z",
