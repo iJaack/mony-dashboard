@@ -1,6 +1,40 @@
 {
-  "updatedAt": "2026-12-20T07:08:00.000Z",
+  "updatedAt": "2026-12-21T08:20:15.000Z",
   "decisions": [
+    {
+      "id": "2026-12-21-savax-trend-rotation",
+      "date": "2026-12-21T08:20:15.000Z",
+      "outcome": "execute",
+      "title": "Rotated 10% of treasury into sAVAX on uptrend",
+      "reason": "sAVAX turned up with expected 7-day edge of ~73 bps (momentum + 3.15% staking carry) vs ~10 bps round-trip cost, clearing the 50 bps hurdle. Rotated 14.96 USDC into 1.9432 sAVAX on Avalanche; invalidation below SMA20 or -20%.",
+      "asset": "sAVAX",
+      "action": "buy",
+      "size": {
+        "amount": 14.963274,
+        "asset": "USDC",
+        "usd": 14.96
+      },
+      "received": {
+        "amount": 1.943194,
+        "asset": "sAVAX"
+      },
+      "txs": [
+        {
+          "label": "approve",
+          "hash": "0x0f0115c75b71d2aae4bf82a2fad42e745e2ee7b2a966a39884dd346447adb497",
+          "block": 103693844,
+          "gasUsed": 55437,
+          "gasAvax": 0.000519722
+        },
+        {
+          "label": "swap",
+          "hash": "0x4359529d925a8a3562b267cd824ae9a2e13dd95d21498f321056290a16088cb8",
+          "block": 103693872,
+          "gasUsed": 495478,
+          "gasAvax": 0.004645106
+        }
+      ]
+    },
     {
       "id": "2026-12-20-btc-rebound-trailing-exit",
       "date": "2026-12-20T07:07:34.000Z",
