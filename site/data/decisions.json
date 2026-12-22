@@ -1,6 +1,34 @@
 {
-  "updatedAt": "2026-12-21T08:20:15.000Z",
+  "updatedAt": "2026-12-22T17:04:38.000Z",
   "decisions": [
+    {
+      "id": "2026-12-22-savax-wethe-rotation",
+      "date": "2026-12-22T17:04:38.000Z",
+      "outcome": "execute",
+      "title": "Rotate sAVAX into WETH.e",
+      "reason": "Rotated toward stronger seven day momentum after estimated edge exceeded trading costs and the hurdle.",
+      "asset": "sAVAX",
+      "action": "rebalance",
+      "size": {
+        "amount": 1.943193981370177,
+        "asset": "sAVAX",
+        "usd": 14.07
+      },
+      "received": {
+        "amount": 0.009594380819529697,
+        "asset": "WETH.e"
+      },
+      "txs": [
+        {
+          "label": "approve",
+          "hash": "0xc2970251defc016918f282cb5b12327a371ba8d157baa90094125a9964ccb5b5"
+        },
+        {
+          "label": "swap",
+          "hash": "0xc3d4f2aa9c64f876e5e0eb7094c0aec4ffe5d0ced14a571d50e822a564b6ba92"
+        }
+      ]
+    },
     {
       "id": "2026-12-21-savax-trend-rotation",
       "date": "2026-12-21T08:20:15.000Z",
