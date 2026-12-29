@@ -20,4 +20,4 @@ jobs:
           node-version: '22'
       - run: node --test scripts/forma-v2.test.mjs scripts/motion.test.mjs
       - name: No animation longer than 280 ms
-        run: python3 .github/design/check_motion.py site/assets/*.css site/assets/*.js site/vendor/jaack/tokens.css
+        run: python3 .github/design/check_motion.py site/assets/*.css site/assets/*.js site/vendor/jaack/*.css site/vendor/jaack/*.js
